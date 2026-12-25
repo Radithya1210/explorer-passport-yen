@@ -1,0 +1,387 @@
+import type { Mission, DailyPhrase, Team } from '@/types';
+
+export const missions: Mission[] = [
+  // Technology
+  {
+    id: 'TECH-01',
+    code: 'TECH-01',
+    category: 'Technology',
+    difficulty: 'Easy',
+    estimatedMinutes: 20,
+    points: 100,
+    title: { id: 'Audit Aksesibilitas Web Sekolah', en: 'School Web Accessibility Audit' },
+    summary: {
+      id: 'Periksa apakah halaman web sekolah Anda sudah ramah untuk semua pengguna, termasuk yang memiliki keterbatasan visual atau motorik.',
+      en: 'Check whether your school web page is friendly for all users, including those with visual or motor limitations.',
+    },
+    objective: {
+      id: 'Gunakan alat audit aksesibilitas sederhana untuk mengidentifikasi setidaknya 3 perbaikan yang diperlukan.',
+      en: 'Use a simple accessibility audit tool to identify at least 3 improvements needed.',
+    },
+    culturalContext: {
+      id: 'Aksesibilitas web adalah langkah inklusif yang memungkinkan semua pelajar, tanpa eccepsi, mengakses informasi pendidikan.',
+      en: 'Web accessibility is an inclusive step that enables all students, without exception, to access educational information.',
+    },
+    steps: [
+      { id: 's1', text: { id: 'Buka halaman web sekolah Anda di browser.', en: 'Open your school web page in the browser.' } },
+      { id: 's2', text: { id: 'Jalankan audit aksesibilitas menggunakan alat bawaan browser (Lighthouse).', en: 'Run an accessibility audit using built-in browser tools (Lighthouse).' } },
+      { id: 's3', text: { id: 'Catat setidaknya 3 perbaikan yang diperlukan dan usulkan solusinya.', en: 'Note down at least 3 improvements needed and propose solutions.' } },
+    ],
+    stamp: {
+      name: { id: 'Digital Inspector', en: 'Digital Inspector' },
+      iconName: 'Search',
+      color: '#0284C7',
+      cityOrigin: 'Jakarta, ID',
+    },
+  },
+  {
+    id: 'TECH-02',
+    code: 'TECH-02',
+    category: 'Technology',
+    difficulty: 'Medium',
+    estimatedMinutes: 40,
+    points: 150,
+    title: { id: 'Rancang Prototype Aplikasi Hemat Kuota', en: 'Design a Low-Bandwidth App Prototype' },
+    summary: {
+      id: 'Buat sketsa aplikasi yang berfungsi dengan baik bahkan pada koneksi internet lambat.',
+      en: 'Create a sketch of an app that works well even on slow internet connections.',
+    },
+    objective: {
+      id: 'Rancang prototype yang mengurangi beban data dengan kompresi gambar dan pemuatan dinamis.',
+      en: 'Design a prototype that reduces data load through image compression and dynamic loading.',
+    },
+    culturalContext: {
+      id: 'Banyak pelajar di daerah terpencil masih menggunakan kuota data terbatas, sehingga aplikasi hemat kuota sangat berguna.',
+      en: 'Many students in remote areas still use limited data quotas, so low-bandwidth apps are very useful.',
+    },
+    steps: [
+      { id: 's1', text: { id: 'Identifikasi fitur-fitur utama aplikasi yang Anda bangun.', en: 'Identify the main features of the app you are building.' } },
+      { id: 's2', text: { id: 'Buat wireframe sederhana dengan tampilan ringan dan cepat dimuat.', en: 'Create a simple wireframe with a lightweight and fast-loading display.' } },
+      { id: 's3', text: { id: 'Tentukan strategi kompresi gambar dan pemuatan konten secara bertahap.', en: 'Determine image compression strategies and gradual content loading.' } },
+    ],
+    stamp: {
+      name: { id: 'Bandwidth Optimizer', en: 'Bandwidth Optimizer' },
+      iconName: 'Zap',
+      color: '#0284C7',
+      cityOrigin: 'Bandung, ID',
+    },
+  },
+  {
+    id: 'TECH-03',
+    code: 'TECH-03',
+    category: 'Technology',
+    difficulty: 'Hard',
+    estimatedMinutes: 60,
+    points: 200,
+    title: { id: 'Bangun Halaman Profil Komunitas Statis', en: 'Build a Static Community Profile Page' },
+    summary: {
+      id: 'Buat halaman web statis yang memperkenalkan komunitas pelajar Anda kepada dunia.',
+      en: 'Create a static web page that introduces your student community to the world.',
+    },
+    objective: {
+      id: 'Publikasikan halaman profil komunitas yang informatif dan responsif di perangkat apa pun.',
+      en: 'Publish an informative and responsive community profile page on any device.',
+    },
+    culturalContext: {
+      id: 'Halaman profil komunitas statis memungkinkan komunitas dari berbagai negara memperkenalkan diri satu sama lain tanpa ketergantungan platform media sosial.',
+      en: 'A static community profile page enables communities from various countries to introduce themselves to each other without relying on social media platforms.',
+    },
+    steps: [
+      { id: 's1', text: { id: 'Susun konten profil komunitas: visi, misi, dan anggota.', en: 'Compile community profile content: vision, mission, and members.' } },
+      { id: 's2', text: { id: 'Buat halaman HTML dengan Tailwind CSS yang responsif di mobile dan desktop.', en: 'Create an HTML page with Tailwind CSS responsive on mobile and desktop.' } },
+      { id: 's3', text: { id: 'Publikasikan halaman dan bagikan tautannya kepada anggota komunitas lain.', en: 'Publish the page and share the link with other community members.' } },
+    ],
+    stamp: {
+      name: { id: 'Web Architect', en: 'Web Architect' },
+      iconName: 'Code2',
+      color: '#0284C7',
+      cityOrigin: 'Singapore, SG',
+    },
+  },
+  // Language
+  {
+    id: 'LANG-01',
+    code: 'LANG-01',
+    category: 'Language',
+    difficulty: 'Easy',
+    estimatedMinutes: 15,
+    points: 100,
+    title: { id: 'Salam Perkenalan Tiga Bahasa', en: 'Trilingual Icebreaker Greeting' },
+    summary: {
+      id: 'Pelajari dan ucapkan salam perkenalan dalam tiga bahasa berbeda dari anggota YEN.',
+      en: 'Learn and pronounce greeting introductions in three different languages from YEN members.',
+    },
+    objective: {
+      id: 'Hafal dan ucapkan dengan benar salam perkenalan dalam 3 bahasa yang berbeda.',
+      en: 'Memorize and correctly pronounce greeting introductions in 3 different languages.',
+    },
+    culturalContext: {
+      id: 'Salam perkenalan adalah gerbang pertama untuk membangun persahabatan lintas budaya dan negarabangsa.',
+      en: 'Greeting introductions are the first gateway to building cross-cultural and international friendship.',
+    },
+    steps: [
+      { id: 's1', text: { id: 'Pilih 3 bahasa yang ingin Anda pelajari dari daftar ungkapan harian.', en: 'Choose 3 languages you want to learn from the daily phrase list.' } },
+      { id: 's2', text: { id: 'Dengarkan ucapan frasa menggunakan fitur ucapan teks dan latihlah.', en: 'Listen to phrase pronunciation using text-to-speech and practice.' } },
+      { id: 's3', text: { id: 'Ucapkan salam perkenalan dalam 3 bahasa kepada teman atau rekan.', en: 'Pronounce greeting introductions in 3 languages to a friend or peer.' } },
+    ],
+    stamp: {
+      name: { id: 'Polyglot Starter', en: 'Polyglot Starter' },
+      iconName: 'Globe',
+      color: '#059669',
+      cityOrigin: 'Kuala Lumpur, MY',
+    },
+  },
+  {
+    id: 'LANG-02',
+    code: 'LANG-02',
+    category: 'Language',
+    difficulty: 'Medium',
+    estimatedMinutes: 30,
+    points: 150,
+    title: { id: 'Kamus Mini Istilah Budaya Lokal', en: 'Mini Dictionary of Local Cultural Terms' },
+    summary: {
+      id: 'Kumpulkan dan terjemahkan 5 istilah budaya lokal dari wilayah Anda ke dalam bahasa Inggris.',
+      en: 'Collect and translate 5 local cultural terms from your region into English.',
+    },
+    objective: {
+      id: 'Buat kamus mini berisi 5 istilah budaya dengan penjelasan artinya dan konteks penggunaannya.',
+      en: 'Create a mini dictionary containing 5 cultural terms with their meanings and usage contexts.',
+    },
+    culturalContext: {
+      id: 'Setiap istilah budaya Lokal memiliki cerita di baliknya. Menerjemahkannya membantu teman internasional memahami warisan Anda.',
+      en: 'Every local cultural term has a story behind it. Translating them helps international friends understand your heritage.',
+    },
+    steps: [
+      { id: 's1', text: { id: 'Identifikasi 5 istilah budaya unik dari wilayah tempat Anda tinggal.', en: 'Identify 5 unique cultural terms from the region where you live.' } },
+      { id: 's2', text: { id: 'Terjemahkan setiap istilah ke dalam bahasa Inggris dan tuliskan artinya.', en: 'Translate each term into English and write down its meaning.' } },
+      { id: 's3', text: { id: 'Tulis konteks budaya kapan istilah tersebut digunakan dalam kehidupan sehari-hari.', en: 'Write the cultural context of when each term is used in daily life.' } },
+    ],
+    stamp: {
+      name: { id: 'Culture Translator', en: 'Culture Translator' },
+      iconName: 'BookOpen',
+      color: '#059669',
+      cityOrigin: 'Yogyakarta, ID',
+    },
+  },
+  {
+    id: 'LANG-03',
+    code: 'LANG-03',
+    category: 'Language',
+    difficulty: 'Hard',
+    estimatedMinutes: 45,
+    points: 200,
+    title: { id: 'Wawancara Singkat Teman Lintas Negara', en: 'Cross-Border Peer Mini Interview' },
+    summary: {
+      id: 'Lakukan wawancara singkat dengan teman dari negara lain tentang kehidupan sekolahnya.',
+      en: 'Conduct a short interview with a peer from another country about their school life.',
+    },
+    objective: {
+      id: 'Siapkan 5 pertanyaan wawancara dan catat jawaban teman lintas negara Anda.',
+      en: 'Prepare 5 interview questions and record your cross-border peer\'s answers.',
+    },
+    culturalContext: {
+      id: 'Wawancara langsung adalah cara terbaik untuk memahami kehidupan sehari-hari teman di negara lain dan menumbuhkan empati.',
+      en: 'Direct interviews are the best way to understand daily life of peers in another country and build empathy.',
+    },
+    steps: [
+      { id: 's1', text: { id: 'Cari pasangan wawancara dari negara lain melalui grup YEN.', en: 'Find an interview partner from another country through the YEN group.' } },
+      { id: 's2', text: { id: 'Siapkan 5 pertanyaan tentang kehidupan sekolah dan kebiasaan budaya teman Anda.', en: 'Prepare 5 questions about school life and your friend\'s cultural habits.' } },
+      { id: 's3', text: { id: 'Lakukan wawancara singkat dan catat jawaban penting yang menarik perhatian Anda.', en: 'Conduct a short interview and note down important answers that catch your attention.' } },
+    ],
+    stamp: {
+      name: { id: 'Global Communicator', en: 'Global Communicator' },
+      iconName: 'Users',
+      color: '#059669',
+      cityOrigin: 'Tokyo, JP',
+    },
+  },
+  // Leadership
+  {
+    id: 'LEAD-01',
+    code: 'LEAD-01',
+    category: 'Leadership',
+    difficulty: 'Easy',
+    estimatedMinutes: 25,
+    points: 100,
+    title: { id: 'Inisiatif Aksi Hijau di Lingkungan Kelas', en: 'Classroom Green Action Initiative' },
+    summary: {
+      id: 'Mulai aksi kecil untuk menjaga kebersihan dan keestetikan lingkungan kelas Anda.',
+      en: 'Start a small action to maintain cleanliness and aesthetics of your classroom environment.',
+    },
+    objective: {
+      id: 'Rencanakan dan jalankan satu inisiatif aksi hijau dengan teman sekelas Anda.',
+      en: 'Plan and carry out one green action initiative with your classmates.',
+    },
+    culturalContext: {
+      id: 'Kepemimpinan dimulai dari tindakan kecil di lingkungan terdekat yang menginspirasi orang lain untuk ikut berpartisipasi.',
+      en: 'Leadership starts from small actions in the nearest environment that inspire others to participate.',
+    },
+    steps: [
+      { id: 's1', text: { id: 'Identifikasi satu masalah lingkungan di kelas Anda yang dapat diperbaiki.', en: 'Identify one environmental problem in your class that can be fixed.' } },
+      { id: 's2', text: { id: 'Ajak teman sekalas untuk bersama-sama membersihkan dan merapikan kelas.', en: 'Invite classmates to clean and tidy up the class together.' } },
+      { id: 's3', text: { id: 'Buat jadwal rutin untuk menjaga kebersihan kelas bersama-sama.', en: 'Create a routine schedule to maintain class cleanliness together.' } },
+    ],
+    stamp: {
+      name: { id: 'Eco Pioneer', en: 'Eco Pioneer' },
+      iconName: 'Leaf',
+      color: '#7C3AED',
+      cityOrigin: 'Surabaya, ID',
+    },
+  },
+  {
+    id: 'LEAD-02',
+    code: 'LEAD-02',
+    category: 'Leadership',
+    difficulty: 'Medium',
+    estimatedMinutes: 45,
+    points: 150,
+    title: { id: 'Moderator Diskusi Kelompok Lintas Sekolah', en: 'Cross-School Group Discussion Moderator' },
+    summary: {
+      id: 'Jadilah moderator dalam diskusi kelompok yang melibatkan peserta dari lebih dari satu sekolah.',
+      en: 'Be a moderator in a group discussion involving participants from more than one school.',
+    },
+    objective: {
+      id: 'Pimpin diskusi kelompok lintas sekolah dan pastikan semua peserta mendapat kesempatan bicara.',
+      en: 'Lead a cross-school group discussion and ensure all participants get a chance to speak.',
+    },
+    culturalContext: {
+      id: 'Moderator yang baik membantu menembus hambatan bahasa dan budaya agar diskusi tetap produktif dan inklusif.',
+      en: 'A good moderator helps break language and cultural barriers so the discussion remains productive and inclusive.',
+    },
+    steps: [
+      { id: 's1', text: { id: 'Tentukan topik diskusi yang relevan bagi peserta lintas sekolah.', en: 'Determine a discussion topic relevant to cross-school participants.' } },
+      { id: 's2', text: { id: 'Buat aturan diskusi agar setiap peserta mendapat waktu bicara yang adil.', en: 'Create discussion rules so each participant gets fair speaking time.' } },
+      { id: 's3', text: { id: 'Pimpin diskusi dan ringkas poin-poin penting yang diucapkan peserta.', en: 'Lead the discussion and summarize important points raised by participants.' } },
+    ],
+    stamp: {
+      name: { id: 'Bridge Builder', en: 'Bridge Builder' },
+      iconName: 'Share2',
+      color: '#7C3AED',
+      cityOrigin: 'Seoul, KR',
+    },
+  },
+  {
+    id: 'LEAD-03',
+    code: 'LEAD-03',
+    category: 'Leadership',
+    difficulty: 'Hard',
+    estimatedMinutes: 60,
+    points: 200,
+    title: { id: 'Rancang Proposal Proyek Sosial Pemuda', en: 'Draft a Youth Social Impact Proposal' },
+    summary: {
+      id: 'Susun proposal proyek sosial yang dapat diwujudkan oleh pemuda untuk memberikan dampak positif.',
+      en: 'Draft a youth social project proposal that can be realized to give positive impact.',
+    },
+    objective: {
+      id: 'Buat dokumen proposal proyek sosial yang lengkap dengan tujuan, sasaran, dan rencana pelaksanaan.',
+      en: 'Create a complete social project proposal document with objectives, targets, and implementation plan.',
+    },
+    culturalContext: {
+      id: 'Proposal proyek sosial yang baik memuat rencana nyata untuk mengatasi masalah sosial dengan melibatkan komunitas lokal.',
+      en: 'A good social project proposal contains concrete plans to overcome social problems by involving the local community.',
+    },
+    steps: [
+      { id: 's1', text: { id: 'Identifikasi masalah sosial yang ingin Anda atasi melalui proyek pemuda.', en: 'Identify a social problem you want to address through a youth project.' } },
+      { id: 's2', text: { id: 'Susun tujuan, sasaran, dan rencana pelaksanaan proyek sosial Anda.', en: 'Compile objectives, targets, and implementation plan of your social project.' } },
+      { id: 's3', text: { id: 'Tulis proposal lengkap dan bagikan kepada pengurus YEN untuk masukan.', en: 'Write a complete proposal and share with YEN coordinators for feedback.' } },
+    ],
+    stamp: {
+      name: { id: 'Changemaker Captain', en: 'Changemaker Captain' },
+      iconName: 'Award',
+      color: '#7C3AED',
+      cityOrigin: 'Jonggol, ID',
+    },
+  },
+];
+
+export const dailyPhrases: DailyPhrase[] = [
+  {
+    id: 'phrase-01',
+    targetLanguage: 'Japanese',
+    flagCode: 'JP',
+    phrase: 'Yoroshiku onegaishimasu',
+    phonetic: 'Yo-ro-shi-ku o-ne-ga-i-shi-ma-su',
+    speechLang: 'ja-JP',
+    meaning: { id: 'Mohon kerja samanya / Nice to work with you', en: 'Please treat me kindly / Nice to work with you' },
+    usageTip: { id: 'Gunakan saat memulai kolaborasi baru atau memperkenalkan diri.', en: 'Use when starting a new collaboration or introducing yourself.' },
+  },
+  {
+    id: 'phrase-02',
+    targetLanguage: 'Arabic',
+    flagCode: 'SA',
+    phrase: 'Ahlan wa sahlan ya sadiqi',
+    phonetic: 'Ah-lan wa sah-lan ya sa-di-qi',
+    speechLang: 'ar-SA',
+    meaning: { id: 'Selamat datang wahai temanku / Welcome my friend', en: 'Welcome my friend' },
+    usageTip: { id: 'Gunakan untuk menyambut teman baru dengan hangat.', en: 'Use to warmly welcome a new friend.' },
+  },
+  {
+    id: 'phrase-03',
+    targetLanguage: 'Indonesian',
+    flagCode: 'ID',
+    phrase: 'Salam kenal, mari berkolaborasi!',
+    phonetic: 'Sa-lam ke-nal, ma-ri ber-ko-la-bo-ra-si!',
+    speechLang: 'id-ID',
+    meaning: { id: 'Nice to meet you, let\'s collaborate!', en: 'Nice to meet you, let\'s collaborate!' },
+    usageTip: { id: 'Gunakan saat bertemu teman baru dan ingin bekerja sama.', en: 'Use when meeting a new friend and wanting to work together.' },
+  },
+  {
+    id: 'phrase-04',
+    targetLanguage: 'English',
+    flagCode: 'GB',
+    phrase: "Let's bridge cultures through innovation.",
+    phonetic: "Lets bridj kul-churs thru in-no-vay-shun.",
+    speechLang: 'en-US',
+    meaning: { id: 'Mari jembatani budaya lewat inovasi.', en: 'Let\'s bridge cultures through innovation.' },
+    usageTip: { id: 'Gunakan dalam konteks inovasi dan kolaborasi internasional.', en: 'Use in the context of innovation and international collaboration.' },
+  },
+  {
+    id: 'phrase-05',
+    targetLanguage: 'Korean',
+    flagCode: 'KR',
+    phrase: 'Hamkke haebwayo!',
+    phonetic: 'Hamk-ke hae-bwayo!',
+    speechLang: 'ko-KR',
+    meaning: { id: 'Ayo kita coba bersama! / Let\'s do it together!', en: 'Let\'s do it together!' },
+    usageTip: { id: 'Gunakan untuk mengajak teman bekerja sama dalam suatu kegiatan.', en: 'Use to invite a friend to work together in an activity.' },
+  },
+];
+
+export const teams: Team[] = [
+  {
+    id: 'team-01',
+    name: 'Nusantara Global Pioneers',
+    motto: { id: 'Menjelajahi Nusantara, Mencapai Dunia', en: 'Exploring Nusantara, Reaching the World' },
+    schools: ['SMAN 1 Bogor', 'IDN Boarding School', 'SMK Telkom Malang'],
+    countries: ['Indonesia'],
+    basePoints: 850,
+    memberCount: 12,
+  },
+  {
+    id: 'team-02',
+    name: 'ASEAN Youth Synergy',
+    motto: { id: 'Sinergi Remaja ASEAN', en: 'ASEAN Youth Synergy' },
+    schools: ['SMA Labschool Jakarta', 'Raffles Institution SG', 'SMK Seri Hartamas MY'],
+    countries: ['Indonesia', 'Singapore', 'Malaysia'],
+    basePoints: 920,
+    memberCount: 15,
+  },
+  {
+    id: 'team-03',
+    name: 'Sakura-Garuda Explorers',
+    motto: { id: 'Sakura dan Garuda Terbang Bersama', en: 'Sakura and Garuda Fly Together' },
+    schools: ['MAN Insan Cendekia Serpong', 'Shibuya Senior High Tokyo'],
+    countries: ['Indonesia', 'Japan'],
+    basePoints: 760,
+    memberCount: 9,
+  },
+  {
+    id: 'team-04',
+    name: 'Pacific Changemakers',
+    motto: { id: 'Perubah di Sepanjang Pasifik', en: 'Changemakers Across the Pacific' },
+    schools: ['SMAK Penabur', 'Busan International High School'],
+    countries: ['Indonesia', 'South Korea'],
+    basePoints: 640,
+    memberCount: 8,
+  },
+];
