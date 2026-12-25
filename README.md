@@ -1,18 +1,18 @@
 # Explorer Passport — Young Explorers Network (YEN)
 
-Aplikasi web progresif berbasis gamifikasi paspor digital untuk komunitas pelajar penjelajah (SMA/SMK/MA dan International High School) usia 15–18 tahun. Dibuat untuk kompetisi **Web Design and Development Competition — IDN International Festival 2026** dengan tema utama *Young Innovators, Global Explorers*.
+Aplikasi web progresif berbasis gamifikasi paspor digital untuk komunitas pelajar penjelajah (SMA/SMK/MA dan International High School) usia 15–18 tahun. Dibuat untuk kompetisi **Web Design and Development Competition — IDN International Festival 2026** dengan tema utama _Young Innovators, Global Explorers_.
 
-## 🎯 Visisi Singkat
+## 🎯 Visi Singkat
 
 Explorer Passport memungkinkan pelajar membuat profil penjelajah, memilih misi berdasarkan minat, menyelesaikan langkah tantangan, mengumpulkan stempel digital unik beserta poin, mempelajari ungkapan lintas bahasa, serta berkolaborasi dalam tim lintas sekolah untuk menaiki papan peringkat.
 
 ## 🧩 Tiga Sub-Tema (Terpadu Secara Seimbang)
 
-| Sub-Tema | Implementasi |
-|----------|--------------|
-| **Technology** | SPA React + TypeScript + Vite, mobile-first, offline-first via `localStorage`, cepat di jaringan lambat, aksesibilitas web (WCAG AA). |
-| **Language** | Antarmuka dwibahasa instan (Bahasa Indonesia ↔ English), seluruh UI & konten misi, Kartu Ungkapan Harian lintas budaya dengan Text-to-Speech. |
-| **Leadership** | Stempel paspor, misi aksi sosial kepemimpinan, kolaborasi tim lintas sekolah, Dashboard Pengurus/Mentor YEN. |
+| Sub-Tema       | Implementasi                                                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Technology** | SPA React + TypeScript + Vite, mobile-first, offline-first via `localStorage`, cepat di jaringan lambat, aksesibilitas web (WCAG AA).         |
+| **Language**   | Antarmuka dwibahasa instan (Bahasa Indonesia ↔ English), seluruh UI & konten misi, Kartu Ungkapan Harian lintas budaya dengan Text-to-Speech. |
+| **Leadership** | Stempel paspor, misi aksi sosial kepemimpinan, kolaborasi tim lintas sekolah, Dashboard Pengurus/Mentor YEN.                                  |
 
 ## 🛠️ Tech Stack
 
@@ -68,6 +68,7 @@ src/
 ## 🚀 Cara Menjalankan Secara Lokal
 
 ### Prasyarat
+
 - Node.js (v18+ disarankan)
 - npm
 
