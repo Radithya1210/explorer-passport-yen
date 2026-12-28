@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Compass, LayoutDashboard, Users, Stamp, Globe } from 'lucide-react';
+import { Compass, LayoutDashboard, Users, Stamp, Globe } from 'lucide-react';
 
 const navItems = [
   { id: 'home', label: 'Beranda', icon: Compass, href: '/' },

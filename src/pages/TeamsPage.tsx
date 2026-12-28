@@ -1,11 +1,8 @@
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
-import type { Language, Team } from '@/types';
-import { Navbar, OfflineBanner } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { Dock } from '@/components/reactbits/Dock';
-import { CountUp } from '@/components/reactbits/CountUp';
-import { Trophy, Users, MapPin, Building, ChevronRight, CheckCircle } from 'lucide-react';
+import type { Language } from '@/types';
+import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
+import { Trophy, Users, Building, ChevronRight, CheckCircle } from 'lucide-react';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
@@ -26,15 +23,7 @@ export const TeamsPage = () => {
             <h1 className="text-2xl font-bold text-slate-900">{t(language, 'teamsTitle')}</h1>
             <p className="text-slate-600">{t(language, 'teamsSubtitle')}</p>
           </div>
-          {!joinedTeamId ? (
-            <button
-              className="px-4 py-2 rounded-lg bg-slate-900 text-white font-medium hover:bg-blue-900 transition-colors"
-              onClick={() => {}}
-              aria-label="Pilih tim"
-            >
-              {t(language, 'teamsJoinBtn')}
-            </button>
-          ) : null}
+
         </div>
 
         {joinedTeamId && userTeam && (
@@ -110,8 +99,6 @@ export const TeamsPage = () => {
           </div>
         )}
       </main>
-
-      <Dock activePath="/teams" />
 
       <footer className="mt-12 border-t border-slate-200 bg-white">
         <Footer />

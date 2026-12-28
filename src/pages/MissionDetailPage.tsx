@@ -1,13 +1,11 @@
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
-import type { Language, Mission } from '@/types';
-import { Navbar, OfflineBanner } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { Dock } from '@/components/reactbits/Dock';
+import type { Language } from '@/types';
+import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
 import { Clock, Stamp, CheckCircle2, MapPin, Trophy, MessageCircle } from 'lucide-react';
-import { confetti } from 'canvas-confetti';
+import confetti from 'canvas-confetti';
 import { BlurText } from '@/components/reactbits/BlurText';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
@@ -220,8 +218,6 @@ export const MissionDetailPage = () => {
           </div>
         )}
       </main>
-
-      <Dock activePath="/missions" />
 
       <footer className="mt-12 border-t border-slate-200 bg-white">
         <Footer />

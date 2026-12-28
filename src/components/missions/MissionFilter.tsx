@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language } from '@/types';

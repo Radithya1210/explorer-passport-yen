@@ -7,39 +7,34 @@ export interface BlurTextProps {
   duration?: number;
 }
 
+/** Accessible text reveal: the real text is present on the first render. */
 export const BlurText = ({ children, className = '', delay = 0, duration = 0.04 }: BlurTextProps) => {
   const containerRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
-    const text = el.textContent || '';
-    el.innerHTML = '';
-    text.split('').forEach((char, i) => {
-      const span = document.createElement('span');
-      span.className = 'inline-block';
-      span.textContent = char === ' ' ? '\u00A0' : char;
-      span.style.filter = 'blur(8px)';
-      span.style.opacity = '0';
-      el.appendChild(span);
-
-      void (async () => {
-        await new Promise((r) => setTimeout(r, delay + i * duration * 1000));
-        const m = span.animate(
-          [
-            { filter: 'blur(8px)', opacity: '0', transform: 'translateY(8px)' },
-            { filter: 'blur(0px)', opacity: '1', transform: 'translateY(0)' },
-          ],
-          { duration: 400, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both' }
-        );
-        m.onfinish = () => {
-          span.style.filter = 'none';
-          span.style.opacity = '1';
-          span.style.transform = 'none';
-        };
-      })();
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const spans = el.querySelectorAll<HTMLElement>('[data-blur-char]');
+    spans.forEach((span, i) => {
+      span.animate(
+        [
+          { filter: 'blur(7px)', opacity: 0, transform: 'translateY(9px)' },
+          { filter: 'blur(0)', opacity: 1, transform: 'translateY(0)' },
+        ],
+        { duration: 420, delay: delay + i * duration * 1000, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' }
+      );
     });
   }, [children, delay, duration]);
 
-  return <span ref={containerRef} className={`inline-block ${className}`} />;
+  return (
+    <span ref={containerRef} className={className} aria-label={children}>
+      <span aria-hidden="true">
+        {Array.from(children).map((char, index) => (
+          <span key={`${index}-${char}`} data-blur-char className="inline-block">
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
 };

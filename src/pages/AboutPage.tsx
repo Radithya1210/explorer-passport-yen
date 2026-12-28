@@ -1,10 +1,8 @@
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language } from '@/types';
-import { Navbar, OfflineBanner } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { Dock } from '@/components/reactbits/Dock';
-import { BookOpen, Code2, Users, Globe, Award, Layers } from 'lucide-react';
+import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
+import { Code2, Globe, Award, Layers } from 'lucide-react';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
@@ -78,8 +76,6 @@ export const AboutPage = () => {
           ))}
         </div>
       </main>
-
-      <Dock activePath="/about" />
 
       <footer className="mt-16 border-t border-slate-200 bg-white">
         <Footer />

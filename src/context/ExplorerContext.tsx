@@ -33,7 +33,7 @@ const emptyProfile = (): UserProfile => ({
   bonusPoints: 0,
 });
 
-const loadFromStorage = <T,>(key: string, fallback: T): T => {
+const loadFromStorage = <T,>(key: string, fallback: T | null): T | null => {
   if (typeof window === 'undefined') return fallback;
   try {
     const raw = localStorage.getItem(key);
@@ -76,10 +76,11 @@ export const ExplorerProvider = ({ children }: { children: ReactNode }) => {
   const [dailyPhrases] = useState<DailyPhrase[]>(seedPhrases);
   const [teams, setTeams] = useState<Team[]>(DEFAULT_TEAMS);
   const [isOnline, setIsOnline] = useState<boolean>(typeof navigator !== 'undefined' && navigator.onLine);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
     const savedLang = loadFromStorage<Language>(STORAGE_KEY_LANG, 'id');
-    setLanguageState(savedLang);
+    setLanguageState(savedLang ?? 'id');
 
     const savedUser = loadFromStorage<UserProfile>(STORAGE_KEY_USER, null);
     if (savedUser) setUser(savedUser);
@@ -89,6 +90,8 @@ export const ExplorerProvider = ({ children }: { children: ReactNode }) => {
 
     const savedTeams = loadFromStorage<Team[]>(STORAGE_KEY_TEAMS, null);
     if (savedTeams) setTeams(savedTeams);
+
+    setIsHydrated(true);
 
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
@@ -101,20 +104,25 @@ export const ExplorerProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   useEffect(() => {
+    if (!isHydrated) return;
     localStorage.setItem(STORAGE_KEY_LANG, language);
-  }, [language]);
+  }, [language, isHydrated]);
 
   useEffect(() => {
+    if (!isHydrated) return;
     if (user) localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(user));
-  }, [user]);
+    else localStorage.removeItem(STORAGE_KEY_USER);
+  }, [user, isHydrated]);
 
   useEffect(() => {
+    if (!isHydrated) return;
     localStorage.setItem(STORAGE_KEY_MISSIONS, JSON.stringify(missions));
-  }, [missions]);
+  }, [missions, isHydrated]);
 
   useEffect(() => {
+    if (!isHydrated) return;
     localStorage.setItem(STORAGE_KEY_TEAMS, JSON.stringify(teams));
-  }, [teams]);
+  }, [teams, isHydrated]);
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);

@@ -78,7 +78,7 @@ export const translations = {
     teamsNoTeam: 'Belum bergabung dengan tim apa pun.',
     // About
     aboutTitle: 'Tentang YEN',
-    aboutSubtitle: 'Young Explorers Network — Komunitas Pelajar Penjelajah Global.',
+    aboutSubtitle: 'Young Explorers Network - Komunitas Pelajar Penjelajah Global.',
     aboutDesc: 'YEN adalah komunitas pelajar tingkat menengah dari berbagai kota di Indonesia dan mancanegara yang bergabung untuk menjelajahi, belajar, dan berkontribusi bersama.',
     aboutTech: 'Technology',
     aboutTechDesc: 'Aplikasi web progresif berbasis React + TypeScript + Vite yang ringan, responsif, dan mendukung mode offline.',
@@ -213,7 +213,7 @@ export const translations = {
     teamsNoTeam: 'Not joined any team yet.',
     // About
     aboutTitle: 'About YEN',
-    aboutSubtitle: 'Young Explorers Network — Global Student Explorer Community.',
+    aboutSubtitle: 'Young Explorers Network - Global Student Explorer Community.',
     aboutDesc: 'YEN is a community of secondary school students from various cities in Indonesia and abroad who come together to explore, learn, and contribute.',
     aboutTech: 'Technology',
     aboutTechDesc: 'A progressive web app based on React + TypeScript + Vite that is lightweight, responsive, and supports offline mode.',

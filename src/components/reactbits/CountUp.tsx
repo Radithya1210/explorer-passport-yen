@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 /**
- * CountUp — animasi penghitung angka dinamis untuk Total Poin, Jumlah Stempel,
+ * CountUp - animasi penghitung angka dinamis untuk Total Poin, Jumlah Stempel,
  * dan Skor Tim.
  */
 export interface CountUpProps {

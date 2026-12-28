@@ -28,7 +28,18 @@ export const MissionCard = ({ mission }: { mission: Mission }) => {
   return (
     <SpotlightCard className="group cursor-pointer">
       <Link to={`/missions/${mission.id}`} className="block">
-        <div className="flex items-start justify-between mb-3">
+        <div
+          className="absolute top-0 left-0 right-0 h-1"
+          style={{
+            backgroundColor:
+              mission.category === 'Technology'
+                ? '#0284C7'
+                : mission.category === 'Language'
+                ? '#059669'
+                : '#7C3AED',
+          }}
+        />
+        <div className="flex items-start justify-between mb-3 pt-2">
           <div className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold ${style.bg} ${style.text} ${style.border}`}>
             {mission.category}
           </div>

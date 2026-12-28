@@ -2,6 +2,7 @@ import { CountUp } from '@/components/reactbits/CountUp';
 import { TiltedCard } from '@/components/reactbits/TiltedCard';
 import { translations } from '@/data/translations';
 import type { Language } from '@/types';
+import { useExplorer } from '@/context/ExplorerContext';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 

@@ -1,14 +1,11 @@
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
-import type { Language, Mission } from '@/types';
-import { Navbar, OfflineBanner } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { Dock } from '@/components/reactbits/Dock';
-import { CountUp } from '@/components/reactbits/CountUp';
+import type { Language } from '@/types';
+import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
 import { DigitalPassportCard } from '@/components/passport/DigitalPassportCard';
 import { CategoryProgress } from '@/components/passport/CategoryProgress';
 import { StampBadge } from '@/components/passport/StampBadge';
-import { Trophy, Stamp, Lock, ArrowRight } from 'lucide-react';
+import { Stamp } from 'lucide-react';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
@@ -87,8 +84,6 @@ export const PassportPage = () => {
           )}
         </div>
       </main>
-
-      <Dock activePath="/passport" />
 
       <footer className="mt-12 border-t border-slate-200 bg-white">
         <Footer />

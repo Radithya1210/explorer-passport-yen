@@ -23,9 +23,6 @@ export const DailyPhraseWidget = () => {
   const phrase = dailyPhrases[index % dailyPhrases.length];
   const learned = isPhraseLearned(phrase.id);
 
-  const next = () => setIndex((i) => (i + 1) % dailyPhrases.length);
-  const prev = () => setIndex((i) => (i - 1 + dailyPhrases.length) % dailyPhrases.length);
-
   const speak = () => {
     const utterance = new SpeechSynthesisUtterance(phrase.phrase);
     utterance.lang = phrase.speechLang;

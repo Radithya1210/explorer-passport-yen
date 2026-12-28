@@ -2,26 +2,35 @@ import { useState } from 'react';
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language, Mission } from '@/types';
-import { Navbar, OfflineBanner } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { Dock } from '@/components/reactbits/Dock';
+import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
 import { CountUp } from '@/components/reactbits/CountUp';
-import { Users, Stamp, Trophy, Layers, Plus, Mail } from 'lucide-react';
+import { Layers, Plus } from 'lucide-react';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
+type NewMissionForm = {
+  titleId: string;
+  titleEn: string;
+  summaryId: string;
+  category: Mission['category'];
+  difficulty: Mission['difficulty'];
+  estimatedMinutes: number;
+  points: number;
+};
+
+const initialForm: NewMissionForm = {
+  titleId: '',
+  titleEn: '',
+  summaryId: '',
+  category: 'Technology',
+  difficulty: 'Easy',
+  estimatedMinutes: 30,
+  points: 100,
+};
+
 export const MentorDashboardPage = () => {
-  const { language, user, missions, teams, totalPoints, totalStamps, addMission, categoryProgress } = useExplorer();
-  const [newMission, setNewMission] = useState<Partial<Mission> & { category: string; difficulty: string }>({
-    titleId: '',
-    titleEn: '',
-    summaryId: '',
-    summaryEn: '',
-    category: 'Technology',
-    difficulty: 'Easy',
-    estimatedMinutes: 30,
-    points: 100,
-  });
+  const { language, user, teams, addMission, categoryProgress } = useExplorer();
+  const [newMission, setNewMission] = useState<NewMissionForm>(initialForm);
   const [added, setAdded] = useState<string | null>(null);
 
   const totalMissionsCompleted = user?.completedMissions.length ?? 0;
@@ -30,14 +39,12 @@ export const MentorDashboardPage = () => {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const mission: Omit<Mission, 'id' | 'code'> = {
-      id: '', // filled by context
-      code: '', // filled by context
-      category: newMission.category as Mission['category'],
-      difficulty: newMission.difficulty as Mission['difficulty'],
+      category: newMission.category,
+      difficulty: newMission.difficulty,
       estimatedMinutes: newMission.estimatedMinutes,
       points: newMission.points,
       title: { id: newMission.titleId, en: newMission.titleEn },
-      summary: { id: newMission.summaryId, en: newMission.summaryEn },
+      summary: { id: newMission.summaryId, en: newMission.titleEn },
       objective: { id: newMission.titleId, en: newMission.titleEn },
       culturalContext: { id: newMission.titleId, en: newMission.titleEn },
       steps: [{ id: 's1', text: { id: newMission.titleId, en: newMission.titleEn } }],
@@ -45,16 +52,7 @@ export const MentorDashboardPage = () => {
     };
     addMission(mission);
     setAdded(newMission.titleId);
-    setNewMission({
-      titleId: '',
-      titleEn: '',
-      summaryId: '',
-      summaryEn: '',
-      category: 'Technology',
-      difficulty: 'Easy',
-      estimatedMinutes: 30,
-      points: 100,
-    });
+    setNewMission(initialForm);
     setTimeout(() => setAdded(null), 2500);
   };
 
@@ -144,24 +142,24 @@ export const MentorDashboardPage = () => {
                   <label className="text-xs font-medium text-slate-600">{t(language, 'mentorMissionCategory')}</label>
                   <select
                     value={newMission.category}
-                    onChange={(e) => setNewMission({ ...newMission, category: e.target.value })}
+                    onChange={(e) => setNewMission({ ...newMission, category: e.target.value as Mission['category'] })}
                     className="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none"
                   >
-                    <option>Technology</option>
-                    <option>Language</option>
-                    <option>Leadership</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Language">Language</option>
+                    <option value="Leadership">Leadership</option>
                   </select>
                 </div>
                 <div className="flex flex-col gap-1">
                   <label className="text-xs font-medium text-slate-600">{t(language, 'mentorMissionDifficulty')}</label>
                   <select
                     value={newMission.difficulty}
-                    onChange={(e) => setNewMission({ ...newMission, difficulty: e.target.value })}
+                    onChange={(e) => setNewMission({ ...newMission, difficulty: e.target.value as Mission['difficulty'] })}
                     className="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none"
                   >
-                    <option>Easy</option>
-                    <option>Medium</option>
-                    <option>Hard</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
                   </select>
                 </div>
               </div>
@@ -207,8 +205,6 @@ export const MentorDashboardPage = () => {
           </div>
         </div>
       </main>
-
-      <Dock activePath="/mentor" />
 
       <footer className="mt-12 border-t border-slate-200 bg-white">
         <Footer />

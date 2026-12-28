@@ -1,20 +1,15 @@
 import { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language, Mission } from '@/types';
-import { Navbar, OfflineBanner } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { Dock } from '@/components/reactbits/Dock';
+import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
 import { MissionCard } from '@/components/missions/MissionCard';
 import { MissionFilter } from '@/components/missions/MissionFilter';
-import { ArrowRight } from 'lucide-react';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
 export const MissionsPage = () => {
   const { language, missions, isMissionCompleted } = useExplorer();
-  const navigate = useNavigate();
 
   const [category, setCategory] = useState<string>('All');
   const [difficulty, setDifficulty] = useState<string>('All');
@@ -78,8 +73,6 @@ export const MissionsPage = () => {
           </div>
         )}
       </main>
-
-      <Dock activePath="/missions" />
 
       <footer className="mt-12 border-t border-slate-200 bg-white">
         <Footer />
