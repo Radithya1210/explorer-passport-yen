@@ -1,6 +1,5 @@
 export const translations = {
   id: {
-    // Navigation
     navHome: 'Beranda',
     navMissions: 'Misi',
     navPassport: 'Paspor Saya',
@@ -8,7 +7,6 @@ export const translations = {
     navAbout: 'Tentang',
     navMentor: 'Pengurus',
     langToggle: 'Ubah Bahasa',
-    // Home
     homeTitle: 'Selamat Datang di Explorer Passport',
     homeSubtitle: 'Paspor digital pelajar penjelajah untuk mencari misi, berkontribusi, dan berkembang bersama.',
     homeStart: 'Mulai Petualangan',
@@ -21,7 +19,6 @@ export const translations = {
     homeProblem3Desc: 'Aksi sosial kecil dan inisiatif kepemimpinan tidak terdokumentasi secara visual.',
     homePhraseWidget: 'Kartu Ungkapan Harian',
     homeFeaturedMissions: 'Misi Unggulan',
-    // Missions
     missionsTitle: 'Daftar Misi',
     missionsSubtitle: 'Pilih misi berdasarkan minat dan tingkat kemampuan Anda.',
     missionsSearch: 'Cari misi...',
@@ -40,7 +37,6 @@ export const translations = {
     categoryTech: 'Technology',
     categoryLang: 'Language',
     categoryLead: 'Leadership',
-    // Mission Detail
     missionObjective: 'Tujuan Misi',
     missionCulturalContext: 'Konteks Budaya',
     missionSteps: 'Langkah Pengerjaan',
@@ -52,7 +48,6 @@ export const translations = {
     missionDifficulty: 'Tingkat Kesulitan',
     missionStatusCompleted: 'Misi Selesai',
     missionStatusAvailable: 'Tersedia',
-    // Passport
     passportTitle: 'Paspor Saya',
     passportSubtitle: 'Kartu identitas penjelajah dan koleksi stempel digital Anda.',
     passportTotalPoints: 'Total Poin',
@@ -67,7 +62,6 @@ export const translations = {
     passportUnlockStamp: 'Stempel Baru Terbuka!',
     passportStampDesc: 'Anda telah memperoleh stempel baru dalam paspor Anda.',
     passportClaimBtn: 'Terima Stempel',
-    // Teams
     teamsTitle: 'Papan Tim',
     teamsSubtitle: 'Klasemen tim lintas sekolah berdasarkan akumulasi poin.',
     teamsJoinBtn: 'Gabung Tim',
@@ -76,7 +70,6 @@ export const translations = {
     teamsSchools: 'Asal Sekolah',
     teamsRank: 'Peringkat',
     teamsNoTeam: 'Belum bergabung dengan tim apa pun.',
-    // About
     aboutTitle: 'Tentang YEN',
     aboutSubtitle: 'Young Explorers Network - Komunitas Pelajar Penjelajah Global.',
     aboutDesc: 'YEN adalah komunitas pelajar tingkat menengah dari berbagai kota di Indonesia dan mancanegara yang bergabung untuk menjelajahi, belajar, dan berkontribusi bersama.',
@@ -90,7 +83,6 @@ export const translations = {
     aboutStep1: 'Buat profil penjelajah dan dapatkan nomor paspor unik.',
     aboutStep2: 'Pilih dan selesaikan misi untuk mengumpulkan stempel dan poin.',
     aboutStep3: 'Bergabunglah dengan tim lintas sekolah dan naik papan peringkat.',
-    // Mentor Dashboard
     mentorTitle: 'Dashboard Pengurus YEN',
     mentorSubtitle: 'Pantau keaktifan anggota dan dampak komunitas.',
     mentorTotalExplorers: 'Total Penjelajah Aktif',
@@ -104,7 +96,6 @@ export const translations = {
     mentorMissionPoints: 'Poin',
     mentorMissionMinutes: 'Estimasi Waktu (menit)',
     mentorMissionBtn: 'Simpan Misi',
-    // Common
     commonBack: 'Kembali',
     commonSave: 'Simpan',
     commonCancel: 'Batal',
@@ -113,7 +104,6 @@ export const translations = {
     commonLoading: 'Memuat...',
     commonPoints: 'Poin',
     commonStamp: 'Stempel',
-    // Onboarding
     onboardTitle: 'Setup Profil Penjelajah',
     onboardSubtitle: 'Isi data diri untuk mulai mendapatkan stempel dan poin.',
     onboardName: 'Nama Lengkap',
@@ -126,16 +116,13 @@ export const translations = {
     onboardTeam: 'Pilihan Tim Awal',
     onboardPassportNumber: 'Nomor Paspor Anda',
     onboardBtn: 'Mulai Petualangan',
-    // Daily phrase
     phrasePronounce: 'Ucapkan',
     phraseLearned: 'Tandai Sudah Dipelajari (+15 Poin)',
     phraseLearnedToast: 'Frasa ditandai sudah dipelajari! +15 Poin',
-    // Celebration
     celebrationStampUnlocked: 'Stempel Baru Terbuka!',
     celebrationPointsEarned: 'Poin Anda Bertambah',
   },
   en: {
-    // Navigation
     navHome: 'Home',
     navMissions: 'Missions',
     navPassport: 'My Passport',
@@ -143,7 +130,6 @@ export const translations = {
     navAbout: 'About',
     navMentor: 'Mentor',
     langToggle: 'Change Language',
-    // Home
     homeTitle: 'Welcome to Explorer Passport',
     homeSubtitle: 'Digital passport for student explorers to find missions, contribute, and grow together.',
     homeStart: 'Start Your Adventure',
@@ -156,7 +142,6 @@ export const translations = {
     homeProblem3Desc: 'Small social actions and leadership initiatives are not visually documented.',
     homePhraseWidget: 'Daily Phrase Cards',
     homeFeaturedMissions: 'Featured Missions',
-    // Missions
     missionsTitle: 'Missions',
     missionsSubtitle: 'Choose missions based on your interests and skill level.',
     missionsSearch: 'Search missions...',
@@ -175,7 +160,6 @@ export const translations = {
     categoryTech: 'Technology',
     categoryLang: 'Language',
     categoryLead: 'Leadership',
-    // Mission Detail
     missionObjective: 'Mission Objective',
     missionCulturalContext: 'Cultural Context',
     missionSteps: 'Work Steps',
@@ -187,7 +171,6 @@ export const translations = {
     missionDifficulty: 'Difficulty',
     missionStatusCompleted: 'Completed',
     missionStatusAvailable: 'Available',
-    // Passport
     passportTitle: 'My Passport',
     passportSubtitle: 'Your explorer identity card and digital stamp collection.',
     passportTotalPoints: 'Total Points',
@@ -202,7 +185,6 @@ export const translations = {
     passportUnlockStamp: 'New Stamp Unlocked!',
     passportStampDesc: 'You have earned a new stamp in your passport.',
     passportClaimBtn: 'Claim Stamp',
-    // Teams
     teamsTitle: 'Team Leaderboard',
     teamsSubtitle: 'Cross-school team rankings based on accumulated points.',
     teamsJoinBtn: 'Join Team',
@@ -211,7 +193,6 @@ export const translations = {
     teamsSchools: 'Schools',
     teamsRank: 'Rank',
     teamsNoTeam: 'Not joined any team yet.',
-    // About
     aboutTitle: 'About YEN',
     aboutSubtitle: 'Young Explorers Network - Global Student Explorer Community.',
     aboutDesc: 'YEN is a community of secondary school students from various cities in Indonesia and abroad who come together to explore, learn, and contribute.',
@@ -225,7 +206,6 @@ export const translations = {
     aboutStep1: 'Create an explorer profile and get a unique passport number.',
     aboutStep2: 'Choose and complete missions to collect stamps and points.',
     aboutStep3: 'Join a cross-school team and climb the leaderboard.',
-    // Mentor Dashboard
     mentorTitle: 'YEN Mentor Dashboard',
     mentorSubtitle: 'Monitor member activity and community impact.',
     mentorTotalExplorers: 'Total Active Explorers',
@@ -239,7 +219,6 @@ export const translations = {
     mentorMissionPoints: 'Points',
     mentorMissionMinutes: 'Estimated Time (minutes)',
     mentorMissionBtn: 'Save Mission',
-    // Common
     commonBack: 'Back',
     commonSave: 'Save',
     commonCancel: 'Cancel',
@@ -248,7 +227,6 @@ export const translations = {
     commonLoading: 'Loading...',
     commonPoints: 'Points',
     commonStamp: 'Stamp',
-    // Onboarding
     onboardTitle: 'Explorer Profile Setup',
     onboardSubtitle: 'Fill in your details to start earning stamps and points.',
     onboardName: 'Full Name',
@@ -261,11 +239,9 @@ export const translations = {
     onboardTeam: 'Initial Team Choice',
     onboardPassportNumber: 'Your Passport Number',
     onboardBtn: 'Start Your Adventure',
-    // Daily phrase
     phrasePronounce: 'Pronounce',
     phraseLearned: 'Mark as Learned (+15 Points)',
     phraseLearnedToast: 'Phrase marked as learned! +15 Points',
-    // Celebration
     celebrationStampUnlocked: 'New Stamp Unlocked!',
     celebrationPointsEarned: 'Your Points Increased',
   },

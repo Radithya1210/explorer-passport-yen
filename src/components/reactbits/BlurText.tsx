@@ -7,7 +7,6 @@ export interface BlurTextProps {
   duration?: number;
 }
 
-/** Accessible text reveal: the real text is present on the first render. */
 export const BlurText = ({ children, className = '', delay = 0, duration = 0.04 }: BlurTextProps) => {
   const containerRef = useRef<HTMLSpanElement>(null);
 

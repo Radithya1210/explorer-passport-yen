@@ -1,7 +1,6 @@
 import type { Mission, DailyPhrase, Team } from '@/types';
 
 export const missions: Mission[] = [
-  // Technology
   {
     id: 'TECH-01',
     code: 'TECH-01',
@@ -98,7 +97,6 @@ export const missions: Mission[] = [
       cityOrigin: 'Singapore, SG',
     },
   },
-  // Language
   {
     id: 'LANG-01',
     code: 'LANG-01',
@@ -195,7 +193,6 @@ export const missions: Mission[] = [
       cityOrigin: 'Tokyo, JP',
     },
   },
-  // Leadership
   {
     id: 'LEAD-01',
     code: 'LEAD-01',

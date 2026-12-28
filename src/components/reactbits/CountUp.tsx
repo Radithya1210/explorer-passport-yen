@@ -1,10 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
-/**
- * CountUp - animasi penghitung angka dinamis untuk Total Poin, Jumlah Stempel,
- * dan Skor Tim.
- */
 export interface CountUpProps {
   end: number;
   className?: string;
@@ -26,7 +22,6 @@ export const CountUp = ({ end, className = '', duration = 1.2, prefix = '', suff
     const animate = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / (duration * 1000), 1);
-      // ease out cubic
       const ease = 1 - Math.pow(1 - progress, 3);
       const current = start + change * ease;
       countRef.current = current;

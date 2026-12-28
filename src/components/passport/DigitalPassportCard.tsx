@@ -6,7 +6,6 @@ import { useExplorer } from '@/context/ExplorerContext';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
-/** Buat avatar placeholder SVG dari inisial nama (tanpa gambar eksternal) */
 const makeAvatar = (name: string): string => {
   const initial = name ? name.charAt(0).toUpperCase() : '?';
   const svg = `
@@ -35,22 +34,10 @@ export const DigitalPassportCard = ({
 
   return (
     <section className="mb-8">
-      {/* Kartu paspor holografis (React Bits HoloCard) */}
       <HoloCard
         image={avatar}
         alt={`Paspor ${profile.name}`}
-        preset="gold"
-        intensity={0.9}
-        scale={1}
-        edgeSparkle={0.8}
-        frame={4}
-        glare={0.5}
-        foilColor="#D97706"
-        width={320}
-        radius={16}
-        tiltMax={14}
-        hoverScale={1.04}
-        idle
+        hoverScale={1.02}
         shadow
         className="mx-auto"
       />

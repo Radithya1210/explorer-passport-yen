@@ -100,7 +100,6 @@ h1, h2, h3, .font-heading { font-family: 'Space Grotesk', 'Geist', sans-serif; l
 main { animation: yen-enter .38s ease both; }
 @keyframes yen-enter { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
 
-/* Shared dark surfaces across every YEN route. */
 .bg-slate-50 { background-color:transparent !important; }
 .bg-white { background:rgba(10,15,29,.78) !important; }
 .text-slate-900,.text-slate-800 { color:#f1f5f9 !important; }
@@ -117,7 +116,6 @@ input::placeholder,textarea::placeholder { color:#64748b !important; }
 input:focus,select:focus,textarea:focus { border-color:#3b82f6 !important; box-shadow:0 0 0 3px rgba(59,130,246,.13) !important; outline:none; }
 footer { color:#94a3b8; background:transparent !important; border-color:rgba(255,255,255,.08) !important; }
 
-/* Homepage hero: deep cosmic canvas and cool blue/cyan signature gradient. */
 .yen-hero { min-height:610px; background:radial-gradient(ellipse at 78% 35%,rgba(9,87,123,.26),transparent 35%),radial-gradient(ellipse at 35% 0%,rgba(62,66,139,.2),transparent 40%),#050a17 !important; }
 .yen-hero-grid {
   position:absolute; inset:0; z-index:0; opacity:.15; pointer-events:none;
@@ -168,7 +166,6 @@ footer { color:#94a3b8; background:transparent !important; border-color:rgba(255
 }
 
 
-/* Homepage layout: keep the dark visual language continuous below the hero. */
 .yen-home {
   min-height: 100vh;
   background:

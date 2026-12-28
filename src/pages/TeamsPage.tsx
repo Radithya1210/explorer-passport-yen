@@ -10,7 +10,6 @@ export const TeamsPage = () => {
   const { language, teams, userTeam, joinTeam, user } = useExplorer();
   const joinedTeamId = user?.teamId;
 
-  // Sort teams by total points (basePoints + simulated member contribution)
   const sorted = [...teams].sort((a, b) => b.basePoints - a.basePoints);
 
   return (

@@ -16,14 +16,14 @@ export interface MissionStep {
 
 export interface MissionStamp {
   name: LocalizedText;
-  iconName: string; // Lucide icon identifier
+  iconName: string;
   color: string;
-  cityOrigin: string; // e.g., "Jakarta, ID" or "Tokyo, JP"
+  cityOrigin: string;
 }
 
 export interface Mission {
   id: string;
-  code: string; // e.g., "TECH-01"
+  code: string;
   category: MissionCategory;
   difficulty: DifficultyLevel;
   estimatedMinutes: number;
@@ -38,12 +38,12 @@ export interface Mission {
 
 export interface CompletedMissionRecord {
   missionId: string;
-  completedAt: string; // ISO date string
+  completedAt: string;
   reflectionNote?: string;
 }
 
 export interface UserProfile {
-  passportNumber: string; // e.g., "YEN-2026-8492"
+  passportNumber: string;
   name: string;
   school: string;
   cityCountry: string;
@@ -60,17 +60,17 @@ export interface Team {
   motto: LocalizedText;
   schools: string[];
   countries: string[];
-  basePoints: number; // Simulated points from other team members
+  basePoints: number;
   memberCount: number;
 }
 
 export interface DailyPhrase {
   id: string;
-  targetLanguage: string; // e.g., "Japanese", "Arabic", "Indonesian", "English"
-  flagCode: string; // e.g., "JP", "SA", "ID", "GB", "KR"
+  targetLanguage: string;
+  flagCode: string;
   phrase: string;
   phonetic: string;
-  speechLang: string; // e.g., "ja-JP", "ar-SA", "id-ID", "en-US", "ko-KR"
+  speechLang: string;
   meaning: LocalizedText;
   usageTip: LocalizedText;
 }
