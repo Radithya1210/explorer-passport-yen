@@ -26,8 +26,8 @@ export const Navbar = () => {
   return (
     <>
       <OfflineBanner />
-      <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md">
-        <div className="px-4 py-3">
+      <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md shadow-sm">
+        <div className="flex justify-center px-4 py-3">
           <GooeyNav
             items={navItems.map(item => ({
               label: t(language, item.labelKey),
