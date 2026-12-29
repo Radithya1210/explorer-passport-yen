@@ -4,6 +4,7 @@ import { translations } from '@/data/translations';
 import type { Language, Team } from '@/types';
 import { User, Building, Globe, Compass, ArrowRight, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { CardSurface } from '@/components/reactbits/CardSurface';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
@@ -39,8 +40,9 @@ export const ProfileSetupModal = ({ teams }: { teams: Team[] }) => {
           <motion.div
             initial={{ scale: 0.95, y: 20 }}
             animate={{ scale: 1, y: 0 }}
-            className="relative w-full max-w-md mx-4 rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            className="relative mx-4 w-full max-w-md"
           >
+            <CardSurface className="p-0" minHeight={480} variant="gray">
             <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
               <h2 className="text-lg font-bold text-slate-900">{t(language, 'onboardTitle')}</h2>
               <button
@@ -127,14 +129,16 @@ export const ProfileSetupModal = ({ teams }: { teams: Team[] }) => {
 
               <button
                 type="submit"
-                className="w-full flex justify-center items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-blue-900 transition-colors shadow-lg hover:shadow-amber-500/30"
+                className="w-full flex justify-center items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-700 transition-colors shadow-lg hover:shadow-amber-500/30"
               >
                 {t(language, 'onboardBtn')} <ArrowRight className="w-4 h-4" />
               </button>
             </form>
+            </CardSurface>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
   );
 };
+

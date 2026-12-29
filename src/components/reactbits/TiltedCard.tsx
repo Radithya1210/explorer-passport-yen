@@ -40,7 +40,7 @@ export const TiltedCard = ({ children, className = '' }: TiltedCardProps) => {
         className="relative transform-style-3d rounded-2xl border border-slate-200 bg-white shadow-lg overflow-hidden"
         whileHover={{ rotateX: 0, rotateY: 0 }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-blue-900 to-slate-900 opacity-60 transform translate-z-20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-700 to-slate-900 opacity-60 transform translate-z-20" />
         <div className="relative p-8 transform translate-z-40">{children}</div>
       </motion.div>
     </motion.div>

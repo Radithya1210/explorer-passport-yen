@@ -3,6 +3,7 @@ import { translations } from '@/data/translations';
 import type { Language } from '@/types';
 import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
 import { Code2, Globe, Award, Layers } from 'lucide-react';
+import { CardSurface } from '@/components/reactbits/CardSurface';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
@@ -19,10 +20,10 @@ export const AboutPage = () => {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <OfflineBanner />
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 py-10">
-        <div className="mb-12">
-          <h1 className="text-3xl font-bold text-slate-900 mb-2">{t(language, 'aboutTitle')}</h1>
-          <p className="text-slate-600">{t(language, 'aboutSubtitle')}</p>
+      <main className="yen-page-main max-w-5xl mx-auto px-4 py-10">
+        <div className="yen-page-intro mb-12">
+          <h1 className="yen-page-title font-bold text-slate-900 mb-2">{t(language, 'aboutTitle')}</h1>
+          <p className="yen-page-subtitle text-slate-600">{t(language, 'aboutSubtitle')}</p>
           <p className="text-slate-600 mt-4 leading-relaxed max-w-2xl">
             {t(language, 'aboutDesc')}
           </p>
@@ -36,7 +37,7 @@ export const AboutPage = () => {
           {[
             {
               icon: Code2,
-              color: 'bg-sky-500/10 text-sky-700 border-sky-200',
+              color: 'bg-slate-500/10 text-slate-300 border-slate-500/20',
               title: t(language, 'aboutTech'),
               desc: t(language, 'aboutTechDesc'),
             },
@@ -53,26 +54,26 @@ export const AboutPage = () => {
               desc: t(language, 'aboutLeadDesc'),
             },
           ].map((s, i) => (
-            <div key={i} className={`rounded-xl border p-6 bg-white ${s.color} shadow-sm`}>
+            <CardSurface key={i} className="p-6" minHeight={220}>
               <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-4 bg-white border border-slate-200">
                 <s.icon className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-slate-900 mb-2">{s.title}</h3>
               <p className="text-sm text-slate-600 leading-relaxed">{s.desc}</p>
-            </div>
+            </CardSurface>
           ))}
         </div>
 
         <h2 className="text-xl font-bold text-slate-900 mb-6">{t(language, 'aboutHowWorks')}</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {steps.map((s) => (
-            <div key={s.num} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col gap-3">
+            <CardSurface key={s.num} className="p-6" contentClassName="flex flex-col gap-3" minHeight={210}>
               <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center text-sm font-bold shrink-0">
                 {s.num}
               </div>
               <div className="text-sm font-medium text-slate-800">{s.title}</div>
               <p className="text-sm text-slate-600 leading-relaxed">{s.desc}</p>
-            </div>
+            </CardSurface>
           ))}
         </div>
       </main>

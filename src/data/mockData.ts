@@ -29,7 +29,7 @@ export const missions: Mission[] = [
     stamp: {
       name: { id: 'Digital Inspector', en: 'Digital Inspector' },
       iconName: 'Search',
-      color: '#0284C7',
+      color: '#64748B',
       cityOrigin: 'Jakarta, ID',
     },
   },
@@ -61,7 +61,7 @@ export const missions: Mission[] = [
     stamp: {
       name: { id: 'Bandwidth Optimizer', en: 'Bandwidth Optimizer' },
       iconName: 'Zap',
-      color: '#0284C7',
+      color: '#64748B',
       cityOrigin: 'Bandung, ID',
     },
   },
@@ -93,7 +93,7 @@ export const missions: Mission[] = [
     stamp: {
       name: { id: 'Web Architect', en: 'Web Architect' },
       iconName: 'Code2',
-      color: '#0284C7',
+      color: '#64748B',
       cityOrigin: 'Singapore, SG',
     },
   },

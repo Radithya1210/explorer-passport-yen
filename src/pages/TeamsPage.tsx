@@ -3,6 +3,7 @@ import { translations } from '@/data/translations';
 import type { Language } from '@/types';
 import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
 import { Trophy, Users, Building, ChevronRight, CheckCircle } from 'lucide-react';
+import { CardSurface } from '@/components/reactbits/CardSurface';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
@@ -16,17 +17,17 @@ export const TeamsPage = () => {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <OfflineBanner />
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <main className="yen-page-main max-w-5xl mx-auto px-4 py-8">
+        <div className="yen-page-intro flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">{t(language, 'teamsTitle')}</h1>
-            <p className="text-slate-600">{t(language, 'teamsSubtitle')}</p>
+            <h1 className="yen-page-title font-bold text-slate-900">{t(language, 'teamsTitle')}</h1>
+            <p className="yen-page-subtitle text-slate-600">{t(language, 'teamsSubtitle')}</p>
           </div>
 
         </div>
 
         {joinedTeamId && userTeam && (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 mb-8 shadow-sm">
+          <CardSurface className="p-5 mb-8" minHeight={110} variant="yellow">
             <div className="flex items-start gap-3">
               <Trophy className="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" />
               <div>
@@ -34,7 +35,7 @@ export const TeamsPage = () => {
                 <div className="text-xs text-amber-700 font-medium">{userTeam.motto[language]}</div>
               </div>
             </div>
-          </div>
+          </CardSurface>
         )}
 
         <div className="space-y-3">
@@ -42,11 +43,11 @@ export const TeamsPage = () => {
             const isJoined = joinedTeamId === team.id;
             const rank = idx + 1;
             return (
-              <div
+              <CardSurface
                 key={team.id}
-                className={`rounded-xl border p-4 bg-white shadow-sm transition-all hover:shadow-md ${
-                  isJoined ? 'border-amber-300 bg-amber-50' : ''
-                }`}
+                className="p-4"
+                minHeight={150}
+                variant={isJoined ? 'yellow' : 'default'}
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
@@ -86,16 +87,16 @@ export const TeamsPage = () => {
                     <CheckCircle className="w-3 h-3" /> {t(language, 'teamsJoined')}
                   </span>
                 )}
-              </div>
+              </CardSurface>
             );
           })}
         </div>
 
         {!joinedTeamId && (
-          <div className="mt-8 rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center text-slate-500">
+          <CardSurface className="mt-8 p-8 text-center text-slate-500" minHeight={170}>
             <p className="text-sm font-medium mb-2">{t(language, 'teamsNoTeam')}</p>
             <p className="text-xs mb-4">Pilih salah satu tim lintas sekolah di atas untuk mulai berkontribusi bersama.</p>
-          </div>
+          </CardSurface>
         )}
       </main>
 
@@ -105,3 +106,4 @@ export const TeamsPage = () => {
     </div>
   );
 };
+

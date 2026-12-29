@@ -4,6 +4,7 @@ import { translations } from '@/data/translations';
 import type { Language, Mission } from '@/types';
 import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
 import { MissionCard } from '@/components/missions/MissionCard';
+import { CardSurface } from '@/components/reactbits/CardSurface';
 import { MissionFilter } from '@/components/missions/MissionFilter';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
@@ -38,11 +39,11 @@ export const MissionsPage = () => {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <OfflineBanner />
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <main className="yen-page-main max-w-5xl mx-auto px-4 py-8">
+        <div className="yen-page-intro flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">{t(language, 'missionsTitle')}</h1>
-            <p className="text-slate-600">{t(language, 'missionsSubtitle')}</p>
+            <h1 className="yen-page-title font-bold text-slate-900">{t(language, 'missionsTitle')}</h1>
+            <p className="yen-page-subtitle text-slate-600">{t(language, 'missionsSubtitle')}</p>
           </div>
           <MissionFilter
             category={category}
@@ -61,10 +62,10 @@ export const MissionsPage = () => {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center text-slate-500">
+          <CardSurface className="p-12 text-center text-slate-500" minHeight={210}>
             <p className="text-sm font-medium mb-2">Tidak ada misi yang cocok</p>
             <p className="text-xs">Coba ubah filter atau kata kunci pencarian.</p>
-          </div>
+          </CardSurface>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((m) => (
@@ -80,3 +81,4 @@ export const MissionsPage = () => {
     </div>
   );
 };
+

@@ -51,7 +51,7 @@ export const MissionDetailPage = () => {
       <div className="min-h-screen bg-slate-50">
         <OfflineBanner />
         <Navbar />
-        <main className="max-w-5xl mx-auto px-4 py-12">
+        <main className="yen-detail-main max-w-5xl mx-auto px-4 py-12">
           <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
             <h2 className="text-lg font-bold text-slate-900">Misi tidak ditemukan</h2>
             <p className="text-slate-500 mt-2">Misi yang Anda cari tidak tersedia.</p>
@@ -68,7 +68,7 @@ export const MissionDetailPage = () => {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <OfflineBanner />
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 py-8">
+      <main className="yen-detail-main max-w-5xl mx-auto px-4 py-8">
         <div className="flex items-center gap-3 mb-1">
           <a
             onClick={() => navigate('/missions')}

@@ -44,13 +44,13 @@ export default function HoloCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      whileHover={{ scale: hoverScale }}
       style={{ rotateX: springY, rotateY: springX, ...style }}
       className={`relative inline-block perspective-1000 ${className}`}
     >
       <motion.div
         className={`relative transform-style-3d rounded-2xl border border-slate-200 bg-slate-900 shadow-2xl overflow-hidden ${shadow ? 'shadow-amber-500/20' : ''}`}
-        whileHover={{ scale: hoverScale }}
-        style={{ transform: 'translateZ(40px)' }}
+        style={{ width: 320, height: 452, transform: 'translateZ(40px)' }}
       >
         <div className="bg-slate-900 border-b border-slate-700 p-5">
           <div className="flex items-center gap-2">

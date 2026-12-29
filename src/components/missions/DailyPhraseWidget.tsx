@@ -4,6 +4,7 @@ import { translations } from '@/data/translations';
 import type { Language } from '@/types';
 import { Bell, CheckCircle2, Volume2, Play } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { CardSurface } from '@/components/reactbits/CardSurface';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
@@ -35,7 +36,7 @@ export const DailyPhraseWidget = () => {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <CardSurface className="p-5" minHeight={250}>
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
           <Bell className="w-4 h-4 text-amber-600" />
@@ -114,8 +115,9 @@ export const DailyPhraseWidget = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md mx-4 rounded-2xl border border-slate-200 bg-white shadow-2xl p-6"
+              className="mx-4 w-full max-w-md"
             >
+              <CardSurface className="p-6" minHeight={250} variant="gray">
               <h3 className="text-lg font-bold text-slate-900 mb-2">{t(language, 'phrasePronounce')}</h3>
               <p className="text-xl font-mono text-slate-900 mb-4">{phrase.phrase}</p>
               <p className="text-sm text-slate-500 mb-4">{phrase.targetLanguage}</p>
@@ -131,10 +133,12 @@ export const DailyPhraseWidget = () => {
               >
                 Tutup
               </button>
+              </CardSurface>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
-    </div>
+    </CardSurface>
   );
 };
+

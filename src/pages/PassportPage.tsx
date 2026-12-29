@@ -30,11 +30,11 @@ export const PassportPage = () => {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <OfflineBanner />
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
+      <main className="yen-page-main max-w-5xl mx-auto px-4 py-8">
+        <div className="yen-page-intro flex flex-col md:flex-row md:items-start justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">{t(language, 'passportTitle')}</h1>
-            <p className="text-slate-600">{t(language, 'passportSubtitle')}</p>
+            <h1 className="yen-page-title font-bold text-slate-900">{t(language, 'passportTitle')}</h1>
+            <p className="yen-page-subtitle text-slate-600">{t(language, 'passportSubtitle')}</p>
           </div>
         </div>
 

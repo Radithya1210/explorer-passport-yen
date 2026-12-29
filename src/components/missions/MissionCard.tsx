@@ -3,10 +3,10 @@ import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language, Mission } from '@/types';
 import { Trophy, Clock, MapPin, Stamp } from 'lucide-react';
-import { SpotlightCard } from '@/components/reactbits/SpotlightCard';
+import { CardSurface } from '@/components/reactbits/CardSurface';
 
 const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
-  Technology: { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200' },
+  Technology: { bg: 'bg-zinc-200', text: 'text-zinc-800', border: 'border-zinc-300' },
   Language: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
   Leadership: { bg: 'bg-violet-50', text: 'text-violet-700', border: 'border-violet-200' },
 };
@@ -26,19 +26,14 @@ export const MissionCard = ({ mission }: { mission: Mission }) => {
   const diffStyle = difficultyColors[mission.difficulty];
 
   return (
-    <SpotlightCard className="group cursor-pointer">
-      <Link to={`/missions/${mission.id}`} className="block">
-        <div
-          className="absolute top-0 left-0 right-0 h-1"
-          style={{
-            backgroundColor:
-              mission.category === 'Technology'
-                ? '#0284C7'
-                : mission.category === 'Language'
-                ? '#059669'
-                : '#7C3AED',
-          }}
-        />
+    <CardSurface
+      className="group cursor-pointer p-5"
+      minHeight={230}
+      style={{
+        borderTop: `4px solid ${mission.category === 'Technology' ? '#64748B' : mission.category === 'Language' ? '#059669' : '#7C3AED'}`
+      }}
+    >
+      <Link to={`/missions/${mission.id}`} className="block h-full w-full">
         <div className="flex items-start justify-between mb-3 pt-2">
           <div className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold ${style.bg} ${style.text} ${style.border}`}>
             {mission.category}
@@ -75,7 +70,7 @@ export const MissionCard = ({ mission }: { mission: Mission }) => {
           </span>
         </div>
       </Link>
-    </SpotlightCard>
+    </CardSurface>
   );
 };
 
@@ -142,3 +137,4 @@ export const MissionFilter = ({
     </div>
   );
 };
+

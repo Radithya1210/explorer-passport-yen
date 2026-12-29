@@ -3,6 +3,7 @@ import HoloCard from '@/components/reactbits/HoloCard';
 import { translations } from '@/data/translations';
 import type { Language } from '@/types';
 import { useExplorer } from '@/context/ExplorerContext';
+import { CardSurface } from '@/components/reactbits/CardSurface';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
@@ -10,8 +11,8 @@ const makeAvatar = (name: string): string => {
   const initial = name ? name.charAt(0).toUpperCase() : '?';
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="320" height="452" viewBox="0 0 320 452">
-      <rect width="320" height="452" fill="#0F172A" rx="16" />
-      <circle cx="160" cy="130" r="52" fill="#1E3A8A" />
+      <rect width="320" height="452" fill="#18181B" rx="16" />
+      <circle cx="160" cy="130" r="52" fill="#64748B" />
       <text x="160" y="140" font-family="JetBrains Mono, monospace" font-size="48" font-weight="bold" fill="#F59E0B" text-anchor="middle">${initial}</text>
       <text x="160" y="300" font-family="JetBrains Mono, monospace" font-size="14" fill="#94A3B8" text-anchor="middle">YEN PASSPORT</text>
       <text x="160" y="322" font-family="JetBrains Mono, monospace" font-size="12" fill="#64748B" text-anchor="middle">YEN-2026-XXXX</text>
@@ -42,7 +43,7 @@ export const DigitalPassportCard = ({
         className="mx-auto"
       />
 
-      <div className="mt-6 grid grid-cols-2 gap-6 items-start">
+      <CardSurface className="mt-6 p-5" contentClassName="grid grid-cols-2 items-start gap-6" minHeight={130} variant="gray">
         <div>
           <div className="flex items-center gap-3 mb-1">
             <div className="w-10 h-10 rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center text-slate-900 font-bold">
@@ -82,7 +83,8 @@ export const DigitalPassportCard = ({
             </span>
           </div>
         </div>
-      </div>
+      </CardSurface>
     </section>
   );
 };
+
