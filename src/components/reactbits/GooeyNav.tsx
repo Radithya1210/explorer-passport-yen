@@ -879,7 +879,7 @@ export default function GooeyNav({
         className: LINK,
         'aria-current': index === current ? ('page' as const) : undefined,
         onClick: (event: MouseEvent) => {
-          if (!item.href || item.href === '#') event.preventDefault();
+          event.preventDefault();
           select(index);
         }
       };

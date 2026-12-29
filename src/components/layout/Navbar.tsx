@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language } from '@/types';
@@ -26,7 +26,7 @@ export const Navbar = () => {
   return (
     <>
       <OfflineBanner />
-      <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md shadow-sm">
+      <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md">
         <div className="flex justify-center px-4 py-3">
           <GooeyNav
             items={navItems.map(item => ({
@@ -35,7 +35,7 @@ export const Navbar = () => {
             }))}
             theme="dark"
             size="md"
-            frame
+            frame={false}
             particleCount={15}
             spread={56}
             animationTime={600}
@@ -50,6 +50,28 @@ export const Navbar = () => {
             }}
             className="mx-auto max-w-md"
           />
+          <div className="hidden md:inline-flex items-center gap-2 px-4">
+            <button
+              onClick={toggleLang}
+              aria-label="Ubah bahasa"
+              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-medium hover:bg-slate-100 transition-colors shadow-sm flex items-center gap-1"
+            >
+              <svg
+                className="h-4 w-4 text-slate-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 002-2H6a2 2 0 002-2v-6a2 2 0 002-2"
+                />
+              </svg>
+              {language.toUpperCase()}
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -57,19 +79,20 @@ export const Navbar = () => {
         <div className="md:hidden border-t border-slate-200 bg-white">
           <div className="px-4 py-3 space-y-2">
             {navItems.map(item => (
-              <button
+              <Link
                 key={item.href}
-                onClick={() => {
-                  navigate(item.href);
-                  setOpen(false);
-                }}
-                className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                to={item.href}
+                onClick={() => setOpen(false)}
+                className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               >
                 {t(language, item.labelKey)}
-              </button>
+              </Link>
             ))}
             <button
-              onClick={toggleLang}
+              onClick={() => {
+                toggleLang();
+                setOpen(false);
+              }}
               className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors flex items-center gap-2"
             >
               <span>{language.toUpperCase()}</span>
@@ -92,8 +115,7 @@ export const Footer = () => {
     <footer className="border-t border-slate-200 bg-slate-50 py-8 px-4">
       <div className="max-w-5xl mx-auto">
         <p className="text-xs text-slate-500 text-center">
-          Young Explorers Network - Komunitas Pelajar Penjelajah Global. Dibuat untuk kompetisi Web Design and
-          Development Competition, IDN International Festival 2026.
+          Young Explorers Network - Komunitas Pelajar Penjelajah Global. Dibuat untuk kompetisi Web Design and Development Competition, IDN International Festival 2026.
         </p>
       </div>
     </footer>
