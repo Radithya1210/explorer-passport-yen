@@ -102,7 +102,9 @@ export const MissionDetailPage = () => {
           </div>
 
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
-            <BlurText children={mission.title[language]} className="block" delay={0} duration={0.03} />
+            <BlurText className="block" delay={0} duration={0.03}>
+              {mission.title[language]}
+            </BlurText>
           </h1>
           <p className="text-slate-600 leading-relaxed mb-6">{mission.summary[language]}</p>
 

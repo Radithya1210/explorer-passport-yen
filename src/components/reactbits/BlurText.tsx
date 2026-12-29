@@ -106,7 +106,7 @@ export const BlurText = ({
       if (timer) clearTimeout(timer);
       spans.forEach(span => span.getAnimations().forEach(animation => animation.cancel()));
     };
-  }, [active, content, effect, direction, blur, distance, stepDuration, delay, duration, staggerFrom, loop, loopDelay, onAnimationComplete]);
+  }, [active, content, effect, direction, blur, distance, stepDuration, delay, staggerDelay, staggerFrom, loop, loopDelay, onAnimationComplete]);
 
   const startOnDemand = () => {
     if (trigger === 'click' || trigger === 'hover') setActive(value => !value);

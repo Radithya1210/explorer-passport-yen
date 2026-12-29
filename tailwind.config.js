@@ -7,12 +7,6 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: {
-          900: '#0F172A',
-        },
-        blue: {
-          900: '#1E3A8A',
-        },
         amber: {
           600: '#D97706',
           500: '#F59E0B',

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 export interface CountUpProps {
@@ -11,8 +11,9 @@ export interface CountUpProps {
 }
 
 export const CountUp = ({ end, className = '', duration = 1.2, prefix = '', suffix = '', decimals = 0 }: CountUpProps) => {
-  const countRef = useRef<number>(0);
+  const countRef = useRef(0);
   const rafRef = useRef<number>(0);
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
     const start = countRef.current;
@@ -25,18 +26,20 @@ export const CountUp = ({ end, className = '', duration = 1.2, prefix = '', suff
       const ease = 1 - Math.pow(1 - progress, 3);
       const current = start + change * ease;
       countRef.current = current;
-      rafRef.current = requestAnimationFrame(animate);
+      setCount(current);
       if (progress >= 1) {
         countRef.current = end;
-        cancelAnimationFrame(rafRef.current);
+        setCount(end);
+        return;
       }
+      rafRef.current = requestAnimationFrame(animate);
     };
 
     rafRef.current = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(rafRef.current);
   }, [end, duration]);
 
-  const formatted = countRef.current.toFixed(decimals);
+  const formatted = count.toFixed(decimals);
 
   return (
     <motion.span

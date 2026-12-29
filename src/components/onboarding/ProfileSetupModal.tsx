@@ -11,6 +11,7 @@ const t = (lang: Language, key: string) => translations[lang][key as keyof (type
 export const ProfileSetupModal = ({ teams }: { teams: Team[] }) => {
   const { language, setupProfile } = useExplorer();
   const [open, setOpen] = useState<boolean>(true);
+  const [previewPassportNumber] = useState(() => Math.floor(1000 + Math.random() * 9000));
   const [form, setForm] = useState<{
     name: string;
     school: string;
@@ -119,7 +120,7 @@ export const ProfileSetupModal = ({ teams }: { teams: Team[] }) => {
                 <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 font-mono text-sm">
                   <span className="text-slate-400">YEN-2026-</span>
                   <span id="preview-passport" className="font-bold text-slate-800">
-                    {Math.floor(1000 + Math.random() * 9000)}
+                  {previewPassportNumber}
                   </span>
                 </div>
                 <p className="text-xs text-slate-400 mt-1">
