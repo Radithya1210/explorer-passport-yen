@@ -1,24 +1,37 @@
+import { Fingerprint } from 'lucide-react';
 import { CountUp } from '@/components/reactbits/CountUp';
-import HoloCard from '@/components/reactbits/HoloCard';
+import ProfileCard from '@/components/reactbits/ProfileCard';
+import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language } from '@/types';
-import { useExplorer } from '@/context/ExplorerContext';
-import { CardSurface } from '@/components/reactbits/CardSurface';
 
-const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
+const t = (language: Language, key: string) =>
+  translations[language][key as keyof (typeof translations)['id']];
 
-const makeAvatar = (name: string): string => {
-  const initial = name ? name.charAt(0).toUpperCase() : '?';
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="320" height="452" viewBox="0 0 320 452">
-      <rect width="320" height="452" fill="#18181B" rx="16" />
-      <circle cx="160" cy="130" r="52" fill="#64748B" />
-      <text x="160" y="140" font-family="JetBrains Mono, monospace" font-size="48" font-weight="bold" fill="#F59E0B" text-anchor="middle">${initial}</text>
-      <text x="160" y="300" font-family="JetBrains Mono, monospace" font-size="14" fill="#94A3B8" text-anchor="middle">YEN PASSPORT</text>
-      <text x="160" y="322" font-family="JetBrains Mono, monospace" font-size="12" fill="#64748B" text-anchor="middle">YEN-2026-XXXX</text>
-    </svg>
-  `.trim();
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+interface PassportProfile {
+  name: string;
+  school: string;
+  cityCountry: string;
+  passportNumber: string;
+  joinedAt: string;
+}
+
+interface PassportFieldProps {
+  label: string;
+  value: string;
+}
+
+const PassportField = ({ label, value }: PassportFieldProps) => (
+  <div className="min-w-0 border-b border-zinc-700 pb-2">
+    <dt className="text-[9px] font-semibold uppercase tracking-[.16em] text-zinc-400">{label}</dt>
+    <dd className="mt-1 break-words text-sm font-semibold text-zinc-100">{value}</dd>
+  </div>
+);
+
+const createInitialAvatar = (name: string) => {
+  const initial = name.trim().charAt(0).toUpperCase().replace(/[^A-Z0-9]/, 'Y') || 'Y';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 425"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#3f3f46"/><stop offset="1" stop-color="#18181b"/></linearGradient><radialGradient id="halo"><stop stop-color="#a1a1aa" stop-opacity=".24"/><stop offset="1" stop-color="#18181b" stop-opacity="0"/></radialGradient></defs><rect width="340" height="425" fill="url(#bg)"/><circle cx="170" cy="185" r="138" fill="url(#halo)"/><circle cx="170" cy="185" r="94" fill="none" stroke="#a1a1aa" stroke-opacity=".22"/><circle cx="170" cy="185" r="78" fill="none" stroke="#a1a1aa" stroke-opacity=".16"/><text x="170" y="215" text-anchor="middle" fill="#e4e4e7" font-family="Arial,sans-serif" font-size="112" font-weight="700">${initial}</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
 
 export const DigitalPassportCard = ({
@@ -26,65 +39,75 @@ export const DigitalPassportCard = ({
   totalPoints,
   totalStamps,
 }: {
-  profile: { name: string; school: string; cityCountry: string; passportNumber: string; joinedAt: string };
+  profile: PassportProfile;
   totalPoints: number;
   totalStamps: number;
 }) => {
   const { language } = useExplorer();
-  const avatar = makeAvatar(profile.name);
+  const isIndonesian = language === 'id';
 
   return (
-    <section className="mb-8">
-      <HoloCard
-        image={avatar}
-        alt={`Paspor ${profile.name}`}
-        hoverScale={1.02}
-        shadow
-        className="mx-auto"
-      />
-
-      <CardSurface className="mt-6 p-5" contentClassName="grid grid-cols-2 items-start gap-6" minHeight={130} variant="gray">
-        <div>
-          <div className="flex items-center gap-3 mb-1">
-            <div className="w-10 h-10 rounded-xl border border-slate-200 bg-slate-100 flex items-center justify-center text-slate-900 font-bold">
-              {profile.name.charAt(0)}
-            </div>
+    <section className="mb-8 flex justify-center" aria-label={t(language, 'passportTitle')}>
+      <ProfileCard
+        layout="passport"
+        name={profile.name}
+        title={isIndonesian ? 'Paspor Penjelajah YEN' : 'YEN Explorer Passport'}
+        avatarUrl={createInitialAvatar(profile.name)}
+        showUserInfo={false}
+        contactText=""
+        holo={0}
+        glare={0.5}
+        tiltStrength={12}
+        parallax={8}
+        radius={18}
+        enableTilt
+        intro
+        enableMobileTilt={false}
+        theme="dark"
+      >
+        <div className="relative flex h-full flex-col">
+          <header className="mb-5 flex items-center justify-between gap-4 border-b border-zinc-700 pb-4">
             <div>
-              <div className="text-sm font-bold text-slate-900">{profile.name}</div>
-              <div className="text-xs text-slate-500 font-mono">{profile.passportNumber}</div>
+              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-zinc-400">
+                {isIndonesian ? 'Paspor penjelajah' : 'Explorer passport'}
+              </p>
+              <h2 className="mt-1 text-lg font-bold tracking-tight text-zinc-100">
+                {isIndonesian ? 'Data keanggotaan' : 'Membership details'}
+              </h2>
+            </div>
+            <Fingerprint className="h-8 w-8 shrink-0 text-zinc-500" strokeWidth={1.25} aria-hidden="true" />
+          </header>
+
+          <dl className="grid gap-4">
+            <PassportField label={isIndonesian ? 'Nomor paspor' : 'Passport number'} value={profile.passportNumber} />
+            <PassportField label={isIndonesian ? 'Asal sekolah' : 'School'} value={profile.school} />
+            <PassportField label={isIndonesian ? 'Kota / negara' : 'City / country'} value={profile.cityCountry} />
+            <PassportField
+              label={isIndonesian ? 'Bergabung sejak' : 'Member since'}
+              value={new Date(profile.joinedAt).toLocaleDateString(isIndonesian ? 'id-ID' : 'en-US', { month: 'short', year: 'numeric' })}
+            />
+          </dl>
+
+          <div className="mt-auto grid grid-cols-2 gap-3 pt-7">
+            <div className="rounded-lg border border-zinc-600 bg-zinc-700/70 p-4">
+              <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-zinc-400">{t(language, 'commonPoints')}</p>
+              <CountUp end={totalPoints} className="mt-1 block text-2xl font-bold tabular-nums text-zinc-100" />
+            </div>
+            <div className="rounded-lg border border-zinc-600 bg-zinc-700/70 p-4">
+              <p className="text-[9px] font-semibold uppercase tracking-[.16em] text-zinc-400">{t(language, 'commonStamp')}</p>
+              <CountUp end={totalStamps} className="mt-1 block text-2xl font-bold tabular-nums text-zinc-100" />
             </div>
           </div>
-          <div className="space-y-1.5 text-sm text-slate-600">
-            <div className="flex items-center gap-2">
-              <span className="w-4 h-4 rounded-full bg-slate-200 flex items-center justify-center text-[10px] font-bold">
-                🏫
-              </span>
-              <span>{profile.school}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-4 h-4 rounded-full bg-slate-200 flex items-center justify-center text-[10px] font-bold">
-                📍
-              </span>
-              <span>{profile.cityCountry}</span>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-col items-end justify-between">
-          <div className="flex items-baseline gap-1">
-            <CountUp end={totalPoints} className="text-2xl font-bold text-slate-900" />
-            <span className="text-xs text-slate-500 font-mono uppercase tracking-wider">
-              {t(language, 'commonPoints')}
+
+          <footer className="mt-4 flex items-center justify-between gap-3 border-t border-zinc-700 pt-3 text-[9px] font-semibold uppercase tracking-[.15em] text-zinc-400">
+            <span>{isIndonesian ? 'Diterbitkan oleh YEN' : 'Issued by YEN'}</span>
+            <span className="inline-flex items-center gap-1.5 text-zinc-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-700" aria-hidden="true" />
+              {isIndonesian ? 'Terverifikasi' : 'Verified'}
             </span>
-          </div>
-          <div className="flex items-baseline gap-1">
-            <CountUp end={totalStamps} className="text-2xl font-bold text-amber-600" />
-            <span className="text-xs text-slate-500 font-mono uppercase tracking-wider">
-              {t(language, 'commonStamp')}
-            </span>
-          </div>
+          </footer>
         </div>
-      </CardSurface>
+      </ProfileCard>
     </section>
   );
 };
-

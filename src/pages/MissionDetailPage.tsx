@@ -7,14 +7,9 @@ import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
 import { Clock, Stamp, CheckCircle2, MapPin, Trophy, MessageCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { BlurText } from '@/components/reactbits/BlurText';
+import { MissionLabels } from '@/components/missions/MissionLabels';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
-
-const difficultyColors: Record<string, string> = {
-  Easy: 'bg-emerald-100 text-emerald-700',
-  Medium: 'bg-amber-100 text-amber-700',
-  Hard: 'bg-rose-100 text-rose-700',
-};
 
 export const MissionDetailPage = () => {
   const { id } = useParams<{ id: string }>();
@@ -62,8 +57,6 @@ export const MissionDetailPage = () => {
     );
   }
 
-  const style = difficultyColors[mission.difficulty];
-
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <OfflineBanner />
@@ -80,11 +73,9 @@ export const MissionDetailPage = () => {
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm mb-8">
-          <div className="flex items-start justify-between gap-4 mb-4">
-            <div>
-              <div className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-xs font-semibold ${style}`}>
-                {mission.difficulty}
-              </div>
+          <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div className="min-w-0 flex-1">
+              <MissionLabels category={mission.category} difficulty={mission.difficulty} className="w-full max-w-sm" />
               <div className="mt-2 flex items-center gap-1 text-sm text-slate-500">
                 <Clock className="w-3 h-3" />
                 <span>{mission.estimatedMinutes} mnt</span>

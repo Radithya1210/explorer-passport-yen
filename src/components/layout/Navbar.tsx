@@ -74,7 +74,7 @@ export const Navbar = () => {
             items={navItems.map(item => ({ label: t(language, item.labelKey), href: item.href }))}
             activeIndex={activeIndex}
             theme="dark"
-            size="md"
+            size="sm"
             frame={false}
             particleCount={15}
             spread={56}

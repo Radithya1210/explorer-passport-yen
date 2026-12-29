@@ -1,10 +1,11 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language } from '@/types';
 import {
   ArrowRight, ArrowUpRight, Code2, Compass, Globe2,
-  Stamp, Users, ChevronRight,
+  Stamp, Users, ChevronRight, ChevronDown, ChevronUp,
 } from 'lucide-react';
 import { BlurText } from '@/components/reactbits/BlurText';
 import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
@@ -25,7 +26,9 @@ const problems = [
 export const HomePage = () => {
   const { language, missions, teams, userTeam, joinTeam } = useExplorer();
   const navigate = useNavigate();
+  const [showAllMissions, setShowAllMissions] = useState(false);
   const featured = missions.slice(0, 3);
+  const visibleMissions = showAllMissions ? missions : missions.slice(0, 3);
 
   return (
     <div className="yen-home min-h-screen bg-[#030712] text-slate-100">
@@ -112,13 +115,21 @@ export const HomePage = () => {
             <p className="mt-2 text-slate-400">{t(language, 'missionsSubtitle')}</p>
           </div>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {missions.map(mission => <MissionCard key={mission.id} mission={mission} />)}
+            {visibleMissions.map(mission => <MissionCard key={mission.id} mission={mission} />)}
           </div>
-          <div className="mt-6 text-right">
-            <button onClick={() => navigate('/missions')} className="text-sm font-semibold text-slate-300 hover:text-white">
-              Lihat semua misi <ArrowUpRight className="ml-1 inline h-4 w-4" />
-            </button>
-          </div>
+          {missions.length > 3 && (
+            <div className="mt-6 text-right">
+              <button
+                type="button"
+                onClick={() => setShowAllMissions(current => !current)}
+                aria-expanded={showAllMissions}
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-300 transition-colors hover:text-white"
+              >
+                {t(language, showAllMissions ? 'missionsShowLess' : 'missionsShowAll')}
+                {showAllMissions ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+              </button>
+            </div>
+          )}
         </section>
 
         <section id="teams" className="yen-home-section mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-20">
