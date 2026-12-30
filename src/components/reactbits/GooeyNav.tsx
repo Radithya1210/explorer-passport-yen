@@ -144,10 +144,10 @@ const RIM =
   'pointer-events-none absolute inset-0 rounded-[inherit] [box-shadow:inset_0_0_0_1px_var(--gn-frame-edge),inset_0_1px_0_var(--gn-frame-highlight)]';
 
 const DEFAULT_ITEMS: GooeyNavItem[] = [
-  { label: 'Home', href: '#' },
-  { label: 'Work', href: '#' },
-  { label: 'About', href: '#' },
-  { label: 'Contact', href: '#' }
+  { label: 'Home', href: '/home' },
+  { label: 'Missions', href: '/missions' },
+  { label: 'About', href: '/about' },
+  { label: 'Mentor', href: '/mentor' }
 ];
 
 const MAX_DROPS = 32;

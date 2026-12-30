@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ExplorerProvider } from '@/context/ExplorerContext';
 import { HomePage } from '@/pages/HomePage';
 import { MissionDetailPage } from '@/pages/MissionDetailPage';
@@ -17,11 +17,12 @@ function App() {
             <main className="flex-1">
               <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/missions" element={<Navigate to="/#missions" replace />} />
+                <Route path="/home" element={<HomePage />} />
+                <Route path="/missions" element={<HomePage />} />
                 <Route path="/missions/:id" element={<MissionDetailPage />} />
                 <Route path="/passport" element={<PassportPage />} />
-                <Route path="/teams" element={<Navigate to="/#teams" replace />} />
-                <Route path="/about" element={<Navigate to="/#about" replace />} />
+                <Route path="/teams" element={<HomePage />} />
+                <Route path="/about" element={<HomePage />} />
                 <Route path="/mentor" element={<MentorDashboardPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>

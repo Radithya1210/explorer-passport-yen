@@ -11,20 +11,20 @@ import GooeyNav from '@/components/reactbits/GooeyNav';
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
 const navItems = [
-  { href: '#home', labelKey: 'navHome' },
-  { href: '#missions', labelKey: 'navMissions' },
+  { href: '/home', labelKey: 'navHome' },
+  { href: '/missions', labelKey: 'navMissions' },
   { href: '/passport', labelKey: 'navPassport' },
-  { href: '#teams', labelKey: 'navTeams' },
-  { href: '#about', labelKey: 'navAbout' },
+  { href: '/teams', labelKey: 'navTeams' },
+  { href: '/about', labelKey: 'navAbout' },
   { href: '/mentor', labelKey: 'navMentor' }
 ];
 
 const getActiveIndex = (pathname: string, hash: string) => {
   if (pathname === '/') {
-    const index = navItems.findIndex(item => item.href === (hash || '#home'));
+    const index = navItems.findIndex(item => item.href === (hash ? `/${hash.slice(1)}` : '/home'));
     return index < 0 ? 0 : index;
   }
-  return Math.max(0, navItems.findIndex(item => item.href === pathname));
+  return Math.max(0, navItems.findIndex(item => item.href === pathname || (pathname.startsWith('/missions/') && item.href === '/missions')));
 };
 
 export const Navbar = () => {
@@ -33,7 +33,7 @@ export const Navbar = () => {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const activeIndex = getActiveIndex(location.pathname, location.hash);
-  const visit = (href: string) => navigate(href.startsWith('#') ? { pathname: '/', hash: href } : href);
+  const visit = (href: string) => navigate(href);
   const toggleLanguage = () => setLanguage(language === 'id' ? 'en' : 'id');
 
   useEffect(() => {
@@ -52,8 +52,17 @@ export const Navbar = () => {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (location.pathname !== '/' || !location.hash) return;
-    const target = location.hash.slice(1);
+    const sectionTargets: Record<string, string> = {
+      '/': 'home',
+      '/home': 'home',
+      '/missions': 'missions',
+      '/teams': 'teams',
+      '/about': 'about'
+    };
+    const target = location.pathname === '/' && location.hash
+      ? location.hash.slice(1)
+      : sectionTargets[location.pathname];
+    if (!target) return;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const frame = window.requestAnimationFrame(() => {
       scroller.scrollTo(target, {
@@ -132,7 +141,7 @@ export const Navbar = () => {
           {navItems.map((item, index) => (
             <Link
               key={item.href}
-              to={item.href.startsWith('#') ? `/${item.href}` : item.href}
+              to={item.href}
               onClick={event => {
                 event.preventDefault();
                 visit(item.href);
