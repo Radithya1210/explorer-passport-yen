@@ -40,11 +40,11 @@ export const DailyPhraseWidget = () => {
   };
 
   return (
-    <CardSurface className="p-5" minHeight={250}>
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+    <CardSurface className="min-w-0 p-4 sm:p-5" minHeight={250}>
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h3 className="flex min-w-0 items-center gap-2 text-xs font-semibold text-slate-900 sm:text-sm">
           <Bell className="h-4 w-4 text-amber-600" />
-          {t(language, 'homePhraseWidget')}
+          <span className="truncate">{t(language, 'homePhraseWidget')}</span>
         </h3>
         <div className="flex items-center gap-1">
           <button
@@ -86,20 +86,20 @@ export const DailyPhraseWidget = () => {
           onPointerCancel={() => {
             pointerStart.current = null;
           }}
-          className="relative flex min-h-28 touch-pan-y items-center justify-between gap-4 overflow-hidden"
+          className="relative flex min-h-28 min-w-0 flex-col items-stretch gap-3 touch-pan-y sm:flex-row sm:items-center sm:justify-between sm:gap-4"
         >
-          <div className="min-w-0 flex-1">
-            <span className="text-xl">{flagEmoji[phrase.flagCode] ?? '🌐'} {phrase.phrase}</span>
-            <p className="mt-1 font-mono text-xs text-slate-500">{phrase.phonetic}</p>
-            <p className="mt-2 text-sm text-slate-600">{phrase.meaning[language]}</p>
-            <p className="mt-1 text-[11px] italic text-slate-400">{phrase.usageTip[language]}</p>
+          <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+            <span className="text-lg leading-snug sm:text-xl">{flagEmoji[phrase.flagCode] ?? '🌐'} {phrase.phrase}</span>
+            <p className="mt-1 break-words font-mono text-xs text-slate-500">{phrase.phonetic}</p>
+            <p className="mt-2 break-words text-sm leading-5 text-slate-600">{phrase.meaning[language]}</p>
+            <p className="mt-1 break-words text-[11px] leading-4 italic text-slate-400">{phrase.usageTip[language]}</p>
           </div>
-          <div className="ml-2 flex shrink-0 flex-col items-end gap-2 sm:flex-row sm:items-center">
+          <div className="flex w-full shrink-0 items-center justify-end gap-2 sm:ml-2 sm:w-auto sm:flex-col sm:items-end sm:gap-2 lg:flex-row lg:items-center">
             <button
               type="button"
               onClick={speak}
               aria-label={t(language, 'phrasePronounce')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-amber-600 transition-colors hover:bg-amber-50"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-zinc-600 bg-zinc-800 px-3 py-2 text-sm font-medium text-amber-500 transition-colors hover:bg-zinc-700"
             >
               <Volume2 className="h-4 w-4" />
               <span className="hidden sm:inline">{t(language, 'phrasePronounce')}</span>
@@ -108,7 +108,7 @@ export const DailyPhraseWidget = () => {
               type="button"
               onClick={handleLearned}
               aria-label={t(language, learned ? 'phraseMarkUnlearned' : 'phraseMarkLearned')}
-              className={`rounded-lg border border-zinc-600 px-3 py-2 text-sm font-medium transition-colors ${
+              className={`min-h-10 min-w-0 flex-1 rounded-lg border border-zinc-600 px-3 py-2 text-xs font-medium leading-snug transition-colors sm:flex-none sm:text-sm ${
                 learned
                   ? '!bg-zinc-700 !text-zinc-100 hover:!bg-zinc-600'
                   : '!bg-zinc-800 !text-zinc-200 hover:!bg-zinc-700'

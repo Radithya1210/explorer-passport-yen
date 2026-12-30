@@ -21,38 +21,37 @@ export const MissionCard = ({ mission }: { mission: Mission }) => {
   const statusLabel = done ? t(language, 'passportCompleted') : t(language, 'missionStatusIncomplete');
   return (
     <CardSurface
-      className="group cursor-pointer p-5"
-      minHeight={230}
+      className="group min-h-[190px] cursor-pointer p-2 sm:min-h-[230px] sm:p-5"
       style={{
         borderTop: `2px solid ${categoryAccents[mission.category]}`
       }}
     >
       <Link to={`/missions/${mission.id}`} className="block h-full w-full">
-        <MissionLabels category={mission.category} difficulty={mission.difficulty} />
+        <MissionLabels category={mission.category} difficulty={mission.difficulty} compact />
 
-        <h3 className="text-lg font-bold text-slate-900 mb-1 group-hover:text-amber-600 transition-colors">
+        <h3 className="mb-1 mt-2 line-clamp-3 break-words text-[10px] font-bold leading-tight text-slate-900 transition-colors group-hover:text-amber-600 sm:mt-3 sm:text-lg">
           {mission.title[language]}
         </h3>
-        <p className="text-sm text-slate-600 mb-4 line-clamp-2">{mission.summary[language]}</p>
+        <p className="mb-2 line-clamp-3 break-words text-[9px] leading-snug text-slate-600 sm:mb-4 sm:text-sm sm:leading-normal">{mission.summary[language]}</p>
 
-        <div className="grid grid-cols-3 gap-2 text-xs">
-          <div className="flex items-center gap-1.5 text-slate-500">
-            <Trophy className="w-3 h-3" />
-            <span>{mission.points} {t(language, 'commonPoints')}</span>
+        <div className="grid grid-cols-1 gap-1 text-[8px] sm:grid-cols-3 sm:gap-2 sm:text-xs">
+          <div className="flex min-w-0 items-center gap-1 text-slate-500">
+            <Trophy className="h-3 w-3 shrink-0" />
+            <span className="truncate">{mission.points} {t(language, 'commonPoints')}</span>
           </div>
-          <div className="flex items-center gap-1.5 text-slate-500">
-            <Clock className="w-3 h-3" />
-            <span>{mission.estimatedMinutes} {t(language, 'commonMinuteShort')}</span>
+          <div className="flex min-w-0 items-center gap-1 text-slate-500">
+            <Clock className="h-3 w-3 shrink-0" />
+            <span className="truncate">{mission.estimatedMinutes} {t(language, 'commonMinuteShort')}</span>
           </div>
-          <div className="flex items-center gap-1.5 text-slate-500">
-            <MapPin className="w-3 h-3" />
-            <span>{mission.stamp.cityOrigin}</span>
+          <div className="flex min-w-0 items-center gap-1 text-slate-500">
+            <MapPin className="h-3 w-3 shrink-0" />
+            <span className="truncate">{mission.stamp.cityOrigin}</span>
           </div>
         </div>
 
-        <div className="mt-4 flex items-center gap-2">
-          <StatusIcon className={`h-4 w-4 ${done ? 'text-zinc-200' : 'text-zinc-500'}`} aria-hidden="true" />
-          <span className={`text-xs font-medium ${done ? 'text-zinc-200' : 'text-zinc-400'}`}>
+        <div className="mt-2 flex items-center gap-1 sm:mt-4 sm:gap-2">
+          <StatusIcon className={`h-3 w-3 shrink-0 sm:h-4 sm:w-4 ${done ? 'text-zinc-200' : 'text-zinc-500'}`} aria-hidden="true" />
+          <span className={`truncate text-[8px] font-medium sm:text-xs ${done ? 'text-zinc-200' : 'text-zinc-400'}`}>
             {statusLabel}
           </span>
         </div>

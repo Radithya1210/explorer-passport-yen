@@ -32,26 +32,27 @@ interface MissionLabelsProps {
   category: MissionCategory;
   difficulty: DifficultyLevel;
   className?: string;
+  compact?: boolean;
 }
 
-export const MissionLabels = ({ category, difficulty, className = '' }: MissionLabelsProps) => {
+export const MissionLabels = ({ category, difficulty, className = '', compact = false }: MissionLabelsProps) => {
   const { language } = useExplorer();
 
   return (
-    <div className={`flex items-center justify-between gap-3 ${className}`.trim()}>
-      <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.16em] text-zinc-400">
+    <div className={`${compact ? 'flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3' : 'flex items-center justify-between gap-3'} ${className}`.trim()}>
+      <span className={`inline-flex items-center gap-1.5 font-semibold uppercase text-zinc-400 ${compact ? 'text-[8px] tracking-[.08em] sm:gap-2 sm:text-[10px] sm:tracking-[.16em]' : 'text-[10px] tracking-[.16em]'}`}>
         <span className={`h-1.5 w-1.5 rounded-full ${categoryDots[category]}`} aria-hidden="true" />
         {t(language, categoryKeys[category])}
       </span>
       <span
-        className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.14em] text-zinc-300"
+        className={`inline-flex items-center gap-1.5 font-medium uppercase text-zinc-300 ${compact ? 'text-[8px] tracking-[.08em] sm:gap-2 sm:text-[10px] sm:tracking-[.14em]' : 'gap-2 text-[10px] tracking-[.14em]'}`}
         aria-label={t(language, 'missionDifficultyAria').replace('{difficulty}', t(language, difficultyKeys[difficulty]))}
       >
         <span className="flex items-center gap-0.5" aria-hidden="true">
           {[1, 2, 3].map(level => (
             <span
               key={level}
-              className={`h-1 w-2.5 rounded-full ${level <= difficultyRanks[difficulty] ? 'bg-zinc-300' : 'bg-zinc-700'}`}
+              className={`h-1 w-1.5 rounded-full sm:w-2.5 ${level <= difficultyRanks[difficulty] ? 'bg-zinc-300' : 'bg-zinc-700'}`}
             />
           ))}
         </span>

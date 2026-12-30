@@ -52,13 +52,13 @@ export const ProfileSetupModal = ({ teams, open, onClose, initialTeamId }: Profi
           <motion.div
             initial={{ scale: 0.95, y: 20 }}
             animate={{ scale: 1, y: 0 }}
-            className="relative mx-4 w-full max-w-md"
+            className="relative mx-4 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl"
             role="dialog"
             aria-modal="true"
             aria-labelledby="profile-setup-title"
           >
-            <CardSurface className="p-0" minHeight={480} variant="gray">
-            <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+            <CardSurface className="p-0" variant="gray">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-zinc-900 px-4 py-3 sm:px-6 sm:py-4">
               <h2 id="profile-setup-title" className="text-lg font-bold text-slate-900">{t(language, 'onboardTitle')}</h2>
               <button
                 onClick={onClose}
@@ -68,7 +68,7 @@ export const ProfileSetupModal = ({ teams, open, onClose, initialTeamId }: Profi
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSubmit} className="p-6 space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4 p-4 sm:space-y-5 sm:p-6">
               <p className="text-sm text-slate-500">{t(language, 'onboardSubtitle')}</p>
 
               <div className="space-y-3">

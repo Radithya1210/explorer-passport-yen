@@ -123,14 +123,14 @@ export const MissionDetailPage = () => {
               {mission.steps.map((step) => (
                 <div
                   key={step.id}
-                  className="flex items-start gap-3 p-3 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-slate-100 transition-colors cursor-pointer group"
+                  className="group flex cursor-pointer items-start gap-3 rounded-lg border border-zinc-700 bg-zinc-800/60 p-3 transition-colors hover:bg-zinc-700/70"
                   onClick={() => handleToggleStep(step.id)}
                 >
                   <input
                     type="checkbox"
                     checked={!!stepChecked[step.id]}
                     onChange={() => handleToggleStep(step.id)}
-                    className="w-4 h-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500 mt-0.5"
+                    className="mt-0.5 h-4 w-4 accent-zinc-300 focus:ring-amber-500"
                   />
                   <div className="flex-1">
                     <p className="text-sm text-slate-800 leading-relaxed">{step.text[language]}</p>
@@ -138,7 +138,7 @@ export const MissionDetailPage = () => {
                   <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                     stepChecked[step.id]
                       ? 'bg-amber-600 text-white'
-                      : 'bg-white border border-slate-300 text-slate-400'
+                      : 'border border-zinc-600 bg-zinc-800 text-zinc-500'
                   }`}>
                     {stepChecked[step.id] ? '✓' : ''}
                   </span>
@@ -166,9 +166,9 @@ export const MissionDetailPage = () => {
               disabled={completed || !allStepsChecked}
               className={`w-full py-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all shadow-lg ${
                 completed
-                  ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                  ? 'cursor-not-allowed border border-zinc-700 bg-zinc-800 text-zinc-500 shadow-none'
                   : !allStepsChecked
-                  ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                  ? 'cursor-not-allowed border border-zinc-700 bg-zinc-800 text-zinc-500 shadow-none'
                   : 'bg-amber-600 text-white hover:bg-amber-700'
               }`}
             >
@@ -178,7 +178,7 @@ export const MissionDetailPage = () => {
                 </span>
               ) : !allStepsChecked ? (
                 <span className="flex items-center gap-2">
-                  Selesaikan semua langkah terlebih dahulu
+                  {t(language, 'missionCompletePrerequisite')}
                 </span>
               ) : (
                 <span className="flex items-center gap-2">
