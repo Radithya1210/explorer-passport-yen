@@ -140,7 +140,7 @@ export const HomePage = () => {
             <h2 className="text-3xl font-bold text-slate-100 sm:text-4xl">{t(language, 'missionsTitle')}</h2>
             <p className="mt-2 text-slate-400">{t(language, 'missionsSubtitle')}</p>
           </div>
-          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
             {visibleMissions.map(mission => <MissionCard key={mission.id} mission={mission} />)}
           </div>
           {missions.length > 3 && (
