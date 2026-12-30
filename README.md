@@ -1,81 +1,78 @@
 # Young Explorers Network (YEN)
 
-Young Explorers Network adalah platform komunitas pelajar untuk menemukan dan menyelesaikan misi, mengumpulkan poin serta stempel digital, dan berkolaborasi dalam tim lintas sekolah.
+Young Explorers Network is a student community platform for discovering and completing missions, earning points and digital stamps, and connecting with teams across schools.
 
-## Fitur
+## Live demo
 
-- Beranda berbentuk satu halaman dengan section **Learning beyond boundaries**, daftar misi, papan tim, dan informasi YEN.
-- Misi dengan kategori Technology, Language, dan Leadership. Setiap misi menampilkan tingkat kesulitan, poin, estimasi waktu, dan lokasi.
-- Paspor digital yang menampilkan profil penjelajah, poin, progres per kategori, dan koleksi stempel.
-- Papan tim dengan poin dan opsi untuk bergabung dengan tim.
-- Dashboard mentor untuk melihat ringkasan progres dan menambahkan misi.
-- Bahasa Indonesia dan Inggris, navigasi yang menyesuaikan ukuran layar, serta perpindahan halus ke section beranda.
-- Preferensi bahasa dan progres disimpan di browser. Aplikasi menampilkan pemberitahuan saat perangkat sedang offline.
+[youngexplorersnetwork.raddyypp.my.id](https://youngexplorersnetwork.raddyypp.my.id/)
 
-## Tampilan dan navigasi
+## Features
 
-Beranda memakai latar gelap bernuansa netral, permukaan kartu abu-abu, dan animasi garis putih pada hero. Kartu PixelCard digunakan pada bagian **Learning beyond boundaries**. Navbar mengambang menyediakan tautan ke section beranda, halaman paspor, dan dashboard mentor; di layar kecil navigasi tersedia melalui menu samping.
+- A home page with the hero, **Learning beyond boundaries** cards, missions, team rankings, information about YEN, and daily phrase cards.
+- Mission cards with a category, difficulty, points, estimated time, location, and completion status. The home page initially shows three missions and can expand to show the full list.
+- Mission detail pages with objectives, cultural context, interactive work steps, an optional reflection, and mission completion.
+- A digital passport with explorer profile information, points, category progress, and an earned stamp collection.
+- Team rankings and a join flow. Visitors without a profile can create one through the profile setup form.
+- Daily phrase cards with previous and next controls, swipe navigation, text-to-speech, and a learned status.
+- English (US) by default, with Indonesian available from the language control.
+- Responsive layouts, a floating navigation bar, smooth scrolling, and an offline status notice.
 
-Section utama beranda:
+## Routes
 
-1. Hero
-2. Learning beyond boundaries
-3. Daftar misi
-4. Papan tim
-5. Tentang YEN
-6. Ungkapan harian dan misi pilihan
+| Path | Page or section |
+| --- | --- |
+| `/` or `/home` | Home page and hero section |
+| `/missions` | Home page, scrolled to the mission section |
+| `/missions/:id` | Mission details |
+| `/passport` | Explorer passport and stamp collection |
+| `/teams` | Home page, scrolled to the team section |
+| `/about` | Home page, scrolled to the about section |
+| `/mentor` | Mentor dashboard and mission creation form |
 
-## Teknologi
+The navbar uses these clean paths; it does not add section hashes to the URL.
 
-- React 19 dan TypeScript
+## Technology
+
+- React 19 and TypeScript
 - Vite
 - React Router
 - Tailwind CSS
-- `react-scroll` untuk navigasi halus
-- `framer-motion` dan `motion` untuk animasi
-- Lucide React untuk ikon
+- GSAP ScrollSmoother for smooth page scrolling (GSAP modules are stored in `src/vendor/gsap`)
+- `react-scroll` for smooth section navigation
+- Framer Motion for interface animations
+- Lucide React for icons
 
-## Menjalankan secara lokal
+## Run locally
 
-Gunakan Node.js dan npm, lalu jalankan:
+Install dependencies and start the Vite development server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buka alamat lokal yang ditampilkan Vite di terminal.
+Open the local URL printed in the terminal.
 
-## Perintah proyek
+## Project commands
 
 ```bash
-npm run dev      # Menjalankan server pengembangan
-npm run build    # Memeriksa TypeScript dan membuat build produksi
-npm run preview  # Menyajikan hasil build secara lokal
-npm run lint     # Menjalankan Oxlint
+npm run dev      # Start the development server
+npm run build    # Check TypeScript and create a production build
+npm run preview  # Preview the production build locally
+npm run lint     # Run Oxlint
 ```
 
-## Rute
+## Project structure
 
-| Alamat | Isi |
-| --- | --- |
-| `/` | Beranda dan seluruh section utama |
-| `/#missions` | Section daftar misi |
-| `/#teams` | Section papan tim |
-| `/#about` | Section tentang YEN |
-| `/missions` | Mengarahkan ke section daftar misi |
-| `/missions/:id` | Detail misi |
-| `/passport` | Paspor dan koleksi stempel penjelajah |
-| `/mentor` | Dashboard mentor dan formulir penambahan misi |
+- `src/components/` — reusable interface components, grouped by feature
+- `src/context/` — shared application state and browser storage
+- `src/data/` — sample missions, teams, daily phrases, and translations
+- `src/pages/` — home, passport, mentor, and mission detail pages
+- `src/types/` — TypeScript data types
+- `src/vendor/gsap/` — local GSAP modules used by smooth scrolling
 
-## Struktur kode
+## Data and browser storage
 
-- `src/components/` — komponen tampilan yang dapat digunakan ulang
-- `src/context/` — state bersama, bahasa, dan penyimpanan lokal
-- `src/data/` — konten demo dan terjemahan
-- `src/pages/` — halaman beranda, paspor, mentor, dan detail misi
-- `src/types/` — tipe data TypeScript
+Profile information, mission progress, team membership, and language preference are stored in the current browser with `localStorage`. This project does not use a shared backend or multi-user authentication, so saved data is specific to that browser and device.
 
-## Penyimpanan data
-
-Data profil, misi, tim, dan bahasa saat ini menggunakan state aplikasi serta `localStorage` di browser. Aplikasi belum menggunakan layanan backend bersama atau autentikasi multi-pengguna; data yang tersimpan berlaku pada browser/perangkat tersebut.
+Daily phrase audio uses the browser's Web Speech API. The spoken language is selected for each phrase, and the available voice depends on the browser and the voices installed on the device.
