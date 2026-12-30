@@ -44,14 +44,12 @@ export const DigitalPassportCard = ({
   totalStamps: number;
 }) => {
   const { language } = useExplorer();
-  const isIndonesian = language === 'id';
-
   return (
     <section className="mb-8 flex justify-center" aria-label={t(language, 'passportTitle')}>
       <ProfileCard
         layout="passport"
         name={profile.name}
-        title={isIndonesian ? 'Paspor Penjelajah YEN' : 'YEN Explorer Passport'}
+        title={t(language, 'passportCardTitle')}
         avatarUrl={createInitialAvatar(profile.name)}
         showUserInfo={false}
         contactText=""
@@ -69,22 +67,22 @@ export const DigitalPassportCard = ({
           <header className="mb-5 flex items-center justify-between gap-4 border-b border-zinc-700 pb-4">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[.18em] text-zinc-400">
-                {isIndonesian ? 'Paspor penjelajah' : 'Explorer passport'}
+                {t(language, 'passportTitle')}
               </p>
               <h2 className="mt-1 text-lg font-bold tracking-tight text-zinc-100">
-                {isIndonesian ? 'Data keanggotaan' : 'Membership details'}
+                {t(language, 'passportCardSection')}
               </h2>
             </div>
             <Fingerprint className="h-8 w-8 shrink-0 text-zinc-500" strokeWidth={1.25} aria-hidden="true" />
           </header>
 
           <dl className="grid gap-4">
-            <PassportField label={isIndonesian ? 'Nomor paspor' : 'Passport number'} value={profile.passportNumber} />
-            <PassportField label={isIndonesian ? 'Asal sekolah' : 'School'} value={profile.school} />
-            <PassportField label={isIndonesian ? 'Kota / negara' : 'City / country'} value={profile.cityCountry} />
+            <PassportField label={t(language, 'passportFieldNumber')} value={profile.passportNumber} />
+            <PassportField label={t(language, 'passportFieldSchool')} value={profile.school} />
+            <PassportField label={t(language, 'passportFieldLocation')} value={profile.cityCountry} />
             <PassportField
-              label={isIndonesian ? 'Bergabung sejak' : 'Member since'}
-              value={new Date(profile.joinedAt).toLocaleDateString(isIndonesian ? 'id-ID' : 'en-US', { month: 'short', year: 'numeric' })}
+              label={t(language, 'passportFieldJoined')}
+              value={new Date(profile.joinedAt).toLocaleDateString(language === 'id' ? 'id-ID' : 'en-US', { month: 'short', year: 'numeric' })}
             />
           </dl>
 
@@ -100,10 +98,10 @@ export const DigitalPassportCard = ({
           </div>
 
           <footer className="mt-4 flex items-center justify-between gap-3 border-t border-zinc-700 pt-3 text-[9px] font-semibold uppercase tracking-[.15em] text-zinc-400">
-            <span>{isIndonesian ? 'Diterbitkan oleh YEN' : 'Issued by YEN'}</span>
+            <span>{t(language, 'passportIssued')}</span>
             <span className="inline-flex items-center gap-1.5 text-zinc-200">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-700" aria-hidden="true" />
-              {isIndonesian ? 'Terverifikasi' : 'Verified'}
+              {t(language, 'passportVerified')}
             </span>
           </footer>
         </div>

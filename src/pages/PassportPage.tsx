@@ -1,26 +1,43 @@
 import { useExplorer } from '@/context/ExplorerContext';
+import { useNavigate } from 'react-router-dom';
 import { translations } from '@/data/translations';
 import type { Language } from '@/types';
 import { Navbar, OfflineBanner, Footer } from '@/components/layout/Navbar';
 import { DigitalPassportCard } from '@/components/passport/DigitalPassportCard';
 import { CategoryProgress } from '@/components/passport/CategoryProgress';
 import { StampBadge } from '@/components/passport/StampBadge';
-import { Stamp } from 'lucide-react';
+import { ArrowLeft, Fingerprint, Stamp } from 'lucide-react';
+import { CardSurface } from '@/components/reactbits/CardSurface';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
 export const PassportPage = () => {
   const { language, user, missions, totalPoints, totalStamps, categoryProgress, isMissionCompleted } = useExplorer();
+  const navigate = useNavigate();
 
-  if (!user) {
+  if (!user?.name.trim()) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+      <div className="yen-home flex min-h-screen flex-col bg-[#09090b] text-slate-100">
         <OfflineBanner />
         <Navbar />
-        <div className="text-center px-4">
-          <h2 className="text-lg font-bold text-slate-900">Belum ada profil</h2>
-          <p className="text-slate-500 mt-2">Silakan setup profil terlebih dahulu dari halaman Beranda.</p>
-        </div>
+        <main className="yen-page-main flex flex-1 items-center justify-center px-4 pb-12 pt-28">
+          <CardSurface className="w-full max-w-xl p-8 text-center sm:p-10" minHeight={280}>
+            <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[.04] text-zinc-300">
+              <Fingerprint className="h-7 w-7" strokeWidth={1.5} />
+            </div>
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-amber-400">{t(language, 'passportTitle')}</p>
+            <h1 className="text-2xl font-bold text-slate-100">{t(language, 'passportNoProfileTitle')}</h1>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-400">{t(language, 'passportNoProfileDescription')}</p>
+            <button
+              type="button"
+              onClick={() => navigate('/')}
+              className="mt-7 inline-flex items-center gap-2 rounded-xl border border-zinc-600 bg-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-100 transition hover:bg-zinc-700"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              {t(language, 'passportNoProfileAction')}
+            </button>
+          </CardSurface>
+        </main>
         <Footer />
       </div>
     );
@@ -62,8 +79,8 @@ export const PassportPage = () => {
             {t(language, 'passportStampCollection')}
           </h2>
           <p className="text-xs text-slate-500 mb-3">
-            {t(language, 'passportLocked')} = <span className="font-mono">grayscale</span> |
-            {t(language, 'passportUnlocked')} = <span className="font-mono">berwarna</span>
+            {t(language, 'passportLocked')} = <span className="font-mono">{t(language, 'passportGrayscale')}</span> |
+            {t(language, 'passportUnlocked')} = <span className="font-mono">{t(language, 'passportColor')}</span>
           </p>
           <div className="grid sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {missions.map((m) => {

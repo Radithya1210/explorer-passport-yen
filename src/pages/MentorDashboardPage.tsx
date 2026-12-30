@@ -19,6 +19,12 @@ type NewMissionForm = {
   points: number;
 };
 
+const categoryLabelKeys: Record<Mission['category'], string> = {
+  Technology: 'categoryTech',
+  Language: 'categoryLang',
+  Leadership: 'categoryLead',
+};
+
 const initialForm: NewMissionForm = {
   titleId: '',
   titleEn: '',
@@ -80,7 +86,7 @@ export const MentorDashboardPage = () => {
           </CardSurface>
           <CardSurface className="p-5" minHeight={130}>
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t(language, 'mentorFavoriteCategory')}</div>
-            <div className="text-sm font-bold text-slate-900">{favorite.category}</div>
+            <div className="text-sm font-bold text-slate-900">{t(language, categoryLabelKeys[favorite.category])}</div>
           </CardSurface>
           <CardSurface className="p-5" minHeight={130} variant="pink">
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{t(language, 'mentorActiveTeam')}</div>
@@ -92,14 +98,14 @@ export const MentorDashboardPage = () => {
           <CardSurface className="lg:col-span-2 p-6" minHeight={350} variant="gray">
             <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <Layers className="w-4 h-4 text-slate-700" />
-              Distribusi Misi per Kategori
+              {t(language, 'mentorMissionDistribution')}
             </h2>
             <div className="space-y-3">
               {categoryProgress.map((cp) => {
                 const pct = cp.total === 0 ? 0 : Math.round((cp.completed / cp.total) * 100);
                 return (
                   <div key={cp.category} className="flex items-center gap-3">
-                    <span className="w-20 text-sm font-medium text-slate-700">{cp.category}</span>
+                    <span className="w-20 text-sm font-medium text-slate-700">{t(language, categoryLabelKeys[cp.category])}</span>
                     <div className="flex-1 h-2 rounded-full border border-slate-200 bg-slate-100 overflow-hidden">
                       <div className={`h-full rounded-full transition-all duration-700 ${cp.category === 'Technology' ? 'bg-slate-500' : cp.category === 'Language' ? 'bg-emerald-500' : 'bg-violet-500'}`} style={{ width: `${pct}%` }} />
                     </div>
@@ -114,7 +120,7 @@ export const MentorDashboardPage = () => {
             <h2 className="text-lg font-bold text-slate-900 mb-6">{t(language, 'mentorAddMission')}</h2>
             {added && (
               <div className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium">
-                Misi "{added}" berhasil ditambahkan.
+                {t(language, 'mentorMissionAdded').replace('{title}', added)}
               </div>
             )}
             <form onSubmit={handleSave} className="space-y-4">
@@ -146,9 +152,9 @@ export const MentorDashboardPage = () => {
                     onChange={(e) => setNewMission({ ...newMission, category: e.target.value as Mission['category'] })}
                     className="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none"
                   >
-                    <option value="Technology">Technology</option>
-                    <option value="Language">Language</option>
-                    <option value="Leadership">Leadership</option>
+                    <option value="Technology">{t(language, 'categoryTech')}</option>
+                    <option value="Language">{t(language, 'categoryLang')}</option>
+                    <option value="Leadership">{t(language, 'categoryLead')}</option>
                   </select>
                 </div>
                 <div className="flex flex-col gap-1">
@@ -158,9 +164,9 @@ export const MentorDashboardPage = () => {
                     onChange={(e) => setNewMission({ ...newMission, difficulty: e.target.value as Mission['difficulty'] })}
                     className="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none"
                   >
-                    <option value="Easy">Easy</option>
-                    <option value="Medium">Medium</option>
-                    <option value="Hard">Hard</option>
+                    <option value="Easy">{t(language, 'filterEasy')}</option>
+                    <option value="Medium">{t(language, 'filterMedium')}</option>
+                    <option value="Hard">{t(language, 'filterHard')}</option>
                   </select>
                 </div>
               </div>

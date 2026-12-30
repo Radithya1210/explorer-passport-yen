@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language } from '@/types';
-import { Bell, CheckCircle2, Volume2, Play } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Bell, CheckCircle2, Volume2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { CardSurface } from '@/components/reactbits/CardSurface';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
@@ -19,126 +19,129 @@ const flagEmoji: Record<string, string> = {
 export const DailyPhraseWidget = () => {
   const { language, dailyPhrases, togglePhraseLearned, isPhraseLearned } = useExplorer();
   const [index, setIndex] = useState(0);
-  const [pronounceOpen, setPronounceOpen] = useState(false);
+  const pointerStart = useRef<number | null>(null);
+  const phraseCount = dailyPhrases.length;
+  const phrase = phraseCount ? dailyPhrases[index % phraseCount] : null;
+  const learned = phrase ? isPhraseLearned(phrase.id) : false;
 
-  const phrase = dailyPhrases[index % dailyPhrases.length];
-  const learned = isPhraseLearned(phrase.id);
+  const move = (step: number) => {
+    if (phraseCount) setIndex((current) => (current + step + phraseCount) % phraseCount);
+  };
 
   const speak = () => {
+    if (!phrase || !('speechSynthesis' in window)) return;
     const utterance = new SpeechSynthesisUtterance(phrase.phrase);
     utterance.lang = phrase.speechLang;
     window.speechSynthesis.speak(utterance);
   };
 
-  const handleLearned = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    togglePhraseLearned(phrase.id);
+  const handleLearned = () => {
+    if (phrase) togglePhraseLearned(phrase.id);
   };
 
   return (
     <CardSurface className="p-5" minHeight={250}>
-      <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-          <Bell className="w-4 h-4 text-amber-600" />
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+          <Bell className="h-4 w-4 text-amber-600" />
           {t(language, 'homePhraseWidget')}
         </h3>
-        <button
-          onClick={() => setPronounceOpen(true)}
-          aria-label="Ungkapan lain"
-          className="rounded p-1.5 text-slate-400 hover:bg-slate-100 transition-colors"
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => move(-1)}
+            aria-label={t(language, 'dailyPhrasePrevious')}
+            className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40"
+            disabled={phraseCount < 2}
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => move(1)}
+            aria-label={t(language, 'dailyPhraseNext')}
+            className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40"
+            disabled={phraseCount < 2}
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      {phrase ? (
+        <motion.div
+          key={phrase.id}
+          initial={{ opacity: 0, x: 12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.18 }}
+          onPointerDown={(event) => {
+            pointerStart.current = event.clientX;
+          }}
+          onPointerUp={(event) => {
+            if (pointerStart.current === null) return;
+            const distance = event.clientX - pointerStart.current;
+            pointerStart.current = null;
+            if (Math.abs(distance) > 48) move(distance < 0 ? 1 : -1);
+          }}
+          onPointerCancel={() => {
+            pointerStart.current = null;
+          }}
+          className="relative flex min-h-28 touch-pan-y items-center justify-between gap-4 overflow-hidden"
         >
-          <Play className="w-4 h-4" />
-        </button>
-      </div>
-
-      <motion.div
-        key={phrase.id}
-        initial={{ opacity: 0, x: 10 }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -10 }}
-        transition={{ duration: 0.2 }}
-        className="relative h-24 flex items-center justify-between overflow-hidden"
-      >
-        <div className="flex-1 flex flex-col justify-center">
-          <span className="text-xl">{flagEmoji[phrase.flagCode] ?? '🌐'} {phrase.phrase}</span>
-          <p className="text-xs text-slate-500 mt-1 font-mono">{phrase.phonetic}</p>
-          <p className="text-sm text-slate-600 mt-2">{phrase.meaning[language]}</p>
-          <p className="text-[11px] text-slate-400 mt-1 italic">{phrase.usageTip[language]}</p>
-        </div>
-        <div className="flex items-center gap-2 ml-4">
-          <button
-            onClick={speak}
-            aria-label={t(language, 'phrasePronounce')}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium text-amber-600 hover:bg-amber-50 transition-colors"
-          >
-            <Volume2 className="w-4 h-4" /> {t(language, 'phrasePronounce')}
-          </button>
-          <button
-            onClick={handleLearned}
-            aria-label={learned ? 'Tandai belum dipelajari' : 'Tandai sudah dipelajari'}
-            className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-              learned
-                ? 'bg-amber-100 text-amber-700'
-                : 'bg-slate-100 text-slate-700 hover:bg-amber-600 hover:text-white'
-            }`}
-          >
-            {learned ? (
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4" /> {t(language, 'commonStamp')}
-              </span>
-            ) : (
-              t(language, 'phraseLearned')
-            )}
-          </button>
-        </div>
-      </motion.div>
-
-      <div className="flex justify-center gap-1 mt-3">
-        {dailyPhrases.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setIndex(i)}
-            aria-label={`Phrase ${i + 1}`}
-            className={`w-2 h-2 rounded-full transition-colors ${i === index % dailyPhrases.length ? 'bg-amber-600' : 'bg-slate-200 hover:bg-slate-300'}`}
-          />
-        ))}
-      </div>
-
-      <AnimatePresence>
-        {pronounceOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center">
-            <div
-              className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
-              onClick={() => setPronounceOpen(false)}
-            />
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="mx-4 w-full max-w-md"
-            >
-              <CardSurface className="p-6" minHeight={250} variant="gray">
-              <h3 className="text-lg font-bold text-slate-900 mb-2">{t(language, 'phrasePronounce')}</h3>
-              <p className="text-xl font-mono text-slate-900 mb-4">{phrase.phrase}</p>
-              <p className="text-sm text-slate-500 mb-4">{phrase.targetLanguage}</p>
-              <button
-                onClick={speak}
-                className="px-4 py-2 rounded-lg bg-amber-600 text-white font-medium hover:bg-amber-700 transition-colors w-full"
-              >
-                <Volume2 className="w-4 h-4 mr-2" /> {t(language, 'phrasePronounce')}
-              </button>
-              <button
-                onClick={() => setPronounceOpen(false)}
-                className="mt-3 px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 transition-colors w-full"
-              >
-                Tutup
-              </button>
-              </CardSurface>
-            </motion.div>
+          <div className="min-w-0 flex-1">
+            <span className="text-xl">{flagEmoji[phrase.flagCode] ?? '🌐'} {phrase.phrase}</span>
+            <p className="mt-1 font-mono text-xs text-slate-500">{phrase.phonetic}</p>
+            <p className="mt-2 text-sm text-slate-600">{phrase.meaning[language]}</p>
+            <p className="mt-1 text-[11px] italic text-slate-400">{phrase.usageTip[language]}</p>
           </div>
-        )}
-      </AnimatePresence>
+          <div className="ml-2 flex shrink-0 flex-col items-end gap-2 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              onClick={speak}
+              aria-label={t(language, 'phrasePronounce')}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-amber-600 transition-colors hover:bg-amber-50"
+            >
+              <Volume2 className="h-4 w-4" />
+              <span className="hidden sm:inline">{t(language, 'phrasePronounce')}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleLearned}
+              aria-label={t(language, learned ? 'phraseMarkUnlearned' : 'phraseMarkLearned')}
+              className={`rounded-lg border border-zinc-600 px-3 py-2 text-sm font-medium transition-colors ${
+                learned
+                  ? '!bg-zinc-700 !text-zinc-100 hover:!bg-zinc-600'
+                  : '!bg-zinc-800 !text-zinc-200 hover:!bg-zinc-700'
+              }`}
+            >
+              {learned ? (
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4" /> {t(language, 'commonStamp')}
+                </span>
+              ) : t(language, 'phraseLearned')}
+            </button>
+          </div>
+        </motion.div>
+      ) : (
+        <p className="flex min-h-28 items-center justify-center text-sm text-slate-500">
+          {t(language, 'dailyPhraseNone')}
+        </p>
+      )}
+
+      {phraseCount > 1 && (
+        <div className="mt-3 flex justify-center gap-1" aria-label={t(language, 'dailyPhraseChoose')}>
+          {dailyPhrases.map((item, phraseIndex) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setIndex(phraseIndex)}
+              aria-label={`${t(language, 'homePhraseWidget')} ${phraseIndex + 1}`}
+              aria-current={phraseIndex === index % phraseCount ? 'true' : undefined}
+              className={`h-2 w-2 rounded-full transition-colors ${phraseIndex === index % phraseCount ? 'bg-amber-600' : 'bg-slate-200 hover:bg-slate-300'}`}
+            />
+          ))}
+        </div>
+      )}
     </CardSurface>
   );
 };
-

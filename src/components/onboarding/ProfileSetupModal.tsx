@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useExplorer } from '@/context/ExplorerContext';
 import { translations } from '@/data/translations';
 import type { Language, Team } from '@/types';
@@ -8,9 +9,15 @@ import { CardSurface } from '@/components/reactbits/CardSurface';
 
 const t = (lang: Language, key: string) => translations[lang][key as keyof (typeof translations)['id']];
 
-export const ProfileSetupModal = ({ teams }: { teams: Team[] }) => {
+interface ProfileSetupModalProps {
+  teams: Team[];
+  open: boolean;
+  onClose: () => void;
+  initialTeamId?: string;
+}
+
+export const ProfileSetupModal = ({ teams, open, onClose, initialTeamId }: ProfileSetupModalProps) => {
   const { language, setupProfile } = useExplorer();
-  const [open, setOpen] = useState<boolean>(true);
   const [previewPassportNumber] = useState(() => Math.floor(1000 + Math.random() * 9000));
   const [form, setForm] = useState<{
     name: string;
@@ -19,14 +26,18 @@ export const ProfileSetupModal = ({ teams }: { teams: Team[] }) => {
     teamId: string;
   }>({ name: '', school: '', cityCountry: '', teamId: teams[0]?.id ?? '' });
 
+  useEffect(() => {
+    if (open && initialTeamId) setForm((current) => ({ ...current, teamId: initialTeamId }));
+  }, [open, initialTeamId]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setupProfile({ ...form, teamId: form.teamId });
-    setOpen(false);
+    onClose();
   };
 
   return (
-    <AnimatePresence>
+    createPortal(<AnimatePresence>
       {open && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -36,19 +47,22 @@ export const ProfileSetupModal = ({ teams }: { teams: Team[] }) => {
         >
           <div
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
+            onClick={onClose}
           />
           <motion.div
             initial={{ scale: 0.95, y: 20 }}
             animate={{ scale: 1, y: 0 }}
             className="relative mx-4 w-full max-w-md"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-setup-title"
           >
             <CardSurface className="p-0" minHeight={480} variant="gray">
             <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-              <h2 className="text-lg font-bold text-slate-900">{t(language, 'onboardTitle')}</h2>
+              <h2 id="profile-setup-title" className="text-lg font-bold text-slate-900">{t(language, 'onboardTitle')}</h2>
               <button
-                onClick={() => setOpen(false)}
-                aria-label="Tutup"
+                onClick={onClose}
+                aria-label={t(language, 'onboardClose')}
                 className="rounded p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-900 transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -124,7 +138,7 @@ export const ProfileSetupModal = ({ teams }: { teams: Team[] }) => {
                   </span>
                 </div>
                 <p className="text-xs text-slate-400 mt-1">
-                  Nomor paspor unik akan dibuat secara otomatis.
+                  {t(language, 'onboardPassportAuto')}
                 </p>
               </div>
 
@@ -139,7 +153,7 @@ export const ProfileSetupModal = ({ teams }: { teams: Team[] }) => {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>, document.body)
   );
 };
 

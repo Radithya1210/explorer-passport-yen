@@ -42,7 +42,7 @@ export const MissionCard = ({ mission }: { mission: Mission }) => {
           </div>
           <div className="flex items-center gap-1.5 text-slate-500">
             <Clock className="w-3 h-3" />
-            <span>{mission.estimatedMinutes} mnt</span>
+            <span>{mission.estimatedMinutes} {t(language, 'commonMinuteShort')}</span>
           </div>
           <div className="flex items-center gap-1.5 text-slate-500">
             <MapPin className="w-3 h-3" />

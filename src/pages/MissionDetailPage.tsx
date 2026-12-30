@@ -48,8 +48,8 @@ export const MissionDetailPage = () => {
         <Navbar />
         <main className="yen-detail-main max-w-5xl mx-auto px-4 py-12">
           <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
-            <h2 className="text-lg font-bold text-slate-900">Misi tidak ditemukan</h2>
-            <p className="text-slate-500 mt-2">Misi yang Anda cari tidak tersedia.</p>
+            <h2 className="text-lg font-bold text-slate-900">{t(language, 'missionNotFoundTitle')}</h2>
+            <p className="mt-2 text-slate-500">{t(language, 'missionNotFoundDescription')}</p>
           </div>
         </main>
         <Footer />
@@ -78,7 +78,7 @@ export const MissionDetailPage = () => {
               <MissionLabels category={mission.category} difficulty={mission.difficulty} className="w-full max-w-sm" />
               <div className="mt-2 flex items-center gap-1 text-sm text-slate-500">
                 <Clock className="w-3 h-3" />
-                <span>{mission.estimatedMinutes} mnt</span>
+                <span>{mission.estimatedMinutes} {t(language, 'commonMinuteShort')}</span>
                 <span className="mx-2 text-slate-300">•</span>
                 <Trophy className="w-3 h-3" />
                 <span>{mission.points} {t(language, 'commonPoints')}</span>

@@ -48,6 +48,7 @@ interface ExplorerContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   user: UserProfile | null;
+  isHydrated: boolean;
   dailyPhrases: DailyPhrase[];
   isOnboarded: boolean;
   setupProfile: (data: Partial<UserProfile> & { teamId: string }) => void;
@@ -70,7 +71,7 @@ interface ExplorerContextType {
 const ExplorerContext = createContext<ExplorerContextType | undefined>(undefined);
 
 export const ExplorerProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguageState] = useState<Language>('id');
+  const [language, setLanguageState] = useState<Language>('en');
   const [user, setUser] = useState<UserProfile | null>(null);
   const [missions, setMissions] = useState<Mission[]>(seedMissions);
   const [dailyPhrases] = useState<DailyPhrase[]>(seedPhrases);
@@ -79,8 +80,8 @@ export const ExplorerProvider = ({ children }: { children: ReactNode }) => {
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
-    const savedLang = loadFromStorage<Language>(STORAGE_KEY_LANG, 'id');
-    setLanguageState(savedLang ?? 'id');
+    const savedLang = loadFromStorage<Language>(STORAGE_KEY_LANG, 'en');
+    setLanguageState(savedLang === 'id' || savedLang === 'en' ? savedLang : 'en');
 
     const savedUser = loadFromStorage<UserProfile>(STORAGE_KEY_USER, null);
     if (savedUser) setUser(savedUser);
@@ -250,6 +251,7 @@ export const ExplorerProvider = ({ children }: { children: ReactNode }) => {
     language,
     setLanguage,
     user,
+    isHydrated,
     dailyPhrases,
     isOnboarded,
     setupProfile,

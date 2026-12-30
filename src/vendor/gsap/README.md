@@ -1,0 +1,1 @@
+GSAP 3.15.1 support files supplied by the project owner. The original license headers are retained. CSSPlugin, ScrollTrigger, Observer, ScrollSmoother, and the GSAP core are included because ScrollSmoother depends on all five modules.
